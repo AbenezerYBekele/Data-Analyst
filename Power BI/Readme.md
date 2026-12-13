@@ -17,7 +17,7 @@ An interactive Power BI dashboard that analyzes Plant Co.'s Sales, Gross Profit,
 | **Objective** | Give management a single view of YTD vs. PYTD performance and show where growth or decline originates |
 | **Period** | January 2022 to April 2024 |
 | **Data volume** | 2,440 transactions, 949 accounts across 50 countries, 1,000 products |
-| **Source** | Excel workbook (`Accounts`, `Plant_FACT`, `Plant_Hierarchy` sheets) |
+| **Source** | Excel workbook (`Accounts`, `Plant_FACT`, `Plant_Hierarchy` sheets); not included in the repo |
 | **Deliverable** | One-page interactive report with a dynamic metric selector |
 
 ---
@@ -115,20 +115,36 @@ YTD VS PYTD = [S_YTD] - [S_PYTD]
 
 ## Skills Demonstrated
 
-- Dimensional modeling (star schema, relationships, disconnected tables)
+**Analytics**
 - DAX time intelligence (`TOTALYTD`, `SAMEPERIODLASTYEAR`) and variable-based measures
 - Dynamic reporting with `SWITCH` and `SELECTEDVALUE`
-- Data cleaning and transformation in Power Query
-- Dashboard design and business storytelling (variance analysis, drill-down)
+- Variance analysis and drill-down storytelling (waterfall, treemap, scatter, combo charts)
+
+**Data engineering / modeling**
+- Dimensional modeling: star schema with a fact table, dimensions, a date table and a disconnected helper table
+- Data cleaning and shaping in Power Query: type enforcement, de-duplication on a business key, column standardization
+- Measure governance: one central `_Measures` table organized into Base / YTD / PYTD / SWITCH display folders
+- Source-to-report flow: Excel source, Power Query transforms, in-memory model, interactive report
+
+---
+
+## Resume Bullets
+
+- Built an interactive Power BI report over 2,440 transactions, 949 accounts and 1,000 products across 50 countries, comparing YTD vs. PYTD Sales, Gross Profit and Quantity for 2022-2024.
+- Designed a star-schema data model (fact table, account and product dimensions, date table) and wrote DAX time-intelligence measures (`TOTALYTD`, `SAMEPERIODLASTYEAR`) that drive KPI cards, a waterfall, treemap, combo chart and scatter plot.
+- Implemented a single-slicer metric selector (`SWITCH` + `SELECTEDVALUE` on a disconnected table) so one report page serves three metrics, with dynamic titles.
+- Showed that the 2023 YTD gross-profit decline (-$265K) came with higher volume (+17.1K units), pointing to margin and product-mix pressure rather than weaker demand, and traced the largest country-level drop to China (about -$405K).
 
 ---
 
 ## Getting Started
 
 1. Clone the repository:
-
-2. Open `Bi_projects.pbix` in [Power BI Desktop](https://github.com/AbenezerYBekele/Data-Analyst/blob/main/Power%20BI/Bi%20projects.pbix).
-3. If data does not load, update the source: **Home > Transform data > Data source settings > Change Source**, then point to your local copy of `Plant_DTS.xls` and click **Refresh**.
+   ```bash
+   git clone https://github.com/AbenezerYBekele/Data-Analyst.git
+   ```
+2. Open [`Power BI/Bi projects.pbix`](Bi%20projects.pbix) in Power BI Desktop (Windows).
+3. The source workbook (`Plant_DTS.xls`, with `Accounts`, `Plant_FACT` and `Plant_Hierarchy` sheets) is **not stored in this repo**. If data does not load, go to **Home > Transform data > Data source settings > Change Source**, point to your local copy and click **Refresh**.
 4. Use the year and metric slicers, then drill into the waterfall and treemap.
 
 ---

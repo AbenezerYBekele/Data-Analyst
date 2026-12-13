@@ -1,69 +1,88 @@
-# SQL Analysis 
+# SQL Projects
 
-## Global Obesity Trends 
+Four SQL projects covering **database design** (data engineering) and **analytical querying** (data analysis). Scripts use two dialects, noted per project.
 
-### Project Summary
-This project uses SQL to analyze global obesity data, identifying trends and demographic differences. The goal is to showcase proficiency in SQL for data analysis, from basic aggregations to advanced queries.
-### SQL Techniques Demonstrated
-*   **Aggregate Functions:** `AVG()` with `GROUP BY` to calculate mean obesity rates.
-*   **Sorting & Filtering:** `ORDER BY`, `LIMIT`, and `WHERE` to rank countries and isolate specific trends.
-*   **Advanced Joins:** A **Self-Join** to compare year-over-year data and identify countries with consistently increasing obesity rates.
+| Project | Dialect | Focus | Script |
+|---|---|---|---|
+| HR Database Schema | MySQL 8 | Schema design, integrity, performance, views | [`HR_Database_Script.sql`](HR_Database_Script.sql) |
+| US Obesity by State | SQLite | Aggregation, ranking, bucketing | [`Obesitysql.sql`](Obesitysql.sql) |
+| WHO COVID-19 Vaccination Data | SQLite | Regional rollups, top-N, NULL handling | [`covid-19 vaccine.sql`](covid-19%20vaccine.sql) |
+| Pet Store Table Lifecycle | MySQL | DDL / DML fundamentals | [`PatSale.sql`](PatSale.sql) |
 
-### Key Findings
-*   Identified countries with the highest and lowest overall obesity rates.
-*   Pinpointed nations with a continuous, year-over-year increase in obesity percentages.
+---
 
-## COVID-19 Vaccinations & Deaths
+## 1. HR Database Schema (Data Engineering)
 
-### Project Summary
-This project uses SQL to explore a global COVID-19 dataset. The primary goal is to analyze the relationship between vaccination rates and mortality data by joining and querying two separate tables (`CovidDeaths` and `CovidVaccinations`).
-### SQL Techniques Demonstrated
-*   **Table Joins:** Combining `CovidDeaths` and `CovidVaccinations` tables to perform a comprehensive analysis.
-*   **Window Functions:** Using `SUM() OVER (PARTITION BY ...)` to calculate rolling vaccination counts over time.
-*   **Common Table Expressions (CTEs):** Creating a CTE (`WITH` clause) to perform calculations on a partitioned dataset to determine vaccination percentages.
-*   **Creating Views:** Building a view to store complex query results for later use and simplified analysis.
-*   **Aggregate Functions:** `SUM()`, `MAX()`, `COUNT()` to summarize data at country and continental levels.
-*   **Data Type Conversion:** Using `CAST` to convert data types for accurate calculations.
+**What it is:** A normalized relational model for HR data, built from scratch, with the integrity rules and views an analytics team needs downstream.
 
-### Key Analytical Questions
-*   What is the rolling count of people vaccinated in each country over time?
-*   What percentage of the population has received at least one vaccine dose?
-*   How do infection rates and death percentages vary by country?
+**Schema:** `locations`, `jobs`, `departments`, `employees`, `job_history`
 
-## HR Analytics Database Schema
+| Concern | How it is handled |
+|---|---|
+| **Keys** | `AUTO_INCREMENT` surrogate primary keys; composite key `(employee_id, start_date)` on `job_history` |
+| **Referential integrity** | 8 foreign keys, including two **self/circular references** (`employees.manager_id` to `employees`; `departments.manager_id` to `employees`) |
+| **Data validation** | `CHECK (min_salary <= max_salary)`, `CHECK (gender IN ('M','F','O'))`, `CHECK (end_date IS NULL OR end_date >= start_date)` |
+| **Uniqueness** | `UNIQUE` on `ssn`, `email`, `job_title`, `department_name` |
+| **Performance** | Four indexes on foreign-key columns used in joins (`idx_emp_job_id`, `idx_emp_dept_id`, `idx_emp_manager_id`, `idx_dept_location_id`) |
+| **Repeatable builds** | `DROP TABLE IF EXISTS` in dependency order with `FOREIGN_KEY_CHECKS` toggled, so the script can be re-run safely |
+| **Analytics layer** | Two views (below) |
 
-### Project Summary
+**Views**
 
-This script demonstrates advanced SQL and database design by building a complete, normalized HR database from scratch. It focuses on ensuring data integrity, optimizing query performance, and creating powerful, pre-joined analytical views for business intelligence.
+- `view_employee_details`: joins employees, jobs, departments and locations and **self-joins** employees to attach the manager's name. Derives `tenure_years` and `salary_range_utilization` (where the salary sits inside the job's pay band).
+- `view_department_salary_summary`: headcount, average, minimum and maximum salary per department.
 
-### Key SQL Techniques Demonstrated
-*   **Relational Database Design:** Created a multi-table schema (`Employees`, `Jobs`, `Departments`).
-*   **Data Integrity:** Enforced rules using `PRIMARY KEY`, `FOREIGN KEY`, `UNIQUE`, and `CHECK` constraints.
-*   **Performance Optimization:** Added `INDEX`es on foreign keys to accelerate join performance.
-*   **Advanced Views (`CREATE VIEW`):**
-    *   Built a denormalized `view_employee_details` by joining five tables and performing a **self-join**.
-    *   Created an aggregated `view_department_salary_summary` for high-level reporting.
-*   **Feature Engineering:** Calculated new fields like employee tenure and salary range utilization directly within a view.
+**Sample data:** [`HR/`](HR) holds MySQL Workbench dumps of a small sample HR dataset (10 employees, 10 jobs, 10 job-history rows, 3 departments, 3 locations). It uses its own, simpler column layout (`EMP_ID`, `DEP_ID`, ...), separate from the schema in `HR_Database_Script.sql`. Load each into its own database; do not mix them.
 
-### Purpose
-This script builds a robust backend ready for analysis in BI tools like Tableau or Power BI, simplifying complex queries for end-users by providing ready-made analytical views.
+**Run it:**
+```bash
+mysql -u <user> -p <database> < HR_Database_Script.sql
+```
 
-## Per store 
-This project is a practical demonstration of fundamental database management skills using SQL. The script walks through the complete lifecycle of creating, modifying, and deleting database tables, showcasing proficiency in both Data Definition Language (DDL) and Data Manipulation Language (DML).
+---
 
-### Key SQL Techniques Demonstrated
+## 2. US Obesity by State (Data Analysis)
 
-*   **Data Definition Language (DDL):**
-    *   `CREATE TABLE`: Building tables from scratch.
-    *   `ALTER TABLE`: Modifying an existing table structure by:
-        *   `ADD COLUMN`: Adding a new feature.
-        *   `DROP COLUMN`: Removing a feature.
-        *   `CHANGE COLUMN`: Renaming and redefining a column for consistency.
-*   **Data Manipulation Language (DML):**
-    *   `INSERT INTO`: Populating tables with initial data.
-    *   `UPDATE`: Modifying records in the table after a schema change.
-*   **Table Lifecycle Management:**
-    *   `TRUNCATE TABLE`: Efficiently deleting all data while keeping the table structure.
-    *   `DROP TABLE`: Completely removing a table and its structure.
+**Table:** `[national obesity by state]` (one row per US state: `NAME`, `Obesity`, `Shape__Area`). The source CSV is not included in this repo; load it into SQLite under that table name to run the script.
 
+**Techniques demonstrated**
 
+- Summary statistics in one query: `COUNT`, `ROUND(AVG())`, `MAX`, `MIN`
+- **Window function** ranking: `RANK() OVER (ORDER BY Obesity DESC)`
+- Top-5 and bottom-5 states with `ORDER BY ... LIMIT`
+- **Median** via `LIMIT 1 OFFSET (SELECT COUNT(*)/2 ...)` subquery
+- **`CASE` bucketing** into High / Moderate / Low tiers, then `GROUP BY` on the bucket to count states per tier
+- Filtered counts (`WHERE Obesity > 30`) and a type-cast on `Shape__Area` to find the largest state and its rate
+
+---
+
+## 3. WHO COVID-19 Vaccination Data (Data Analysis)
+
+**Table:** `"vaccination-data"` (one row per country: total vaccinations, per-100 rates, booster doses, vaccine types, WHO region, last-updated date). The source CSV is not included in this repo.
+
+**Techniques demonstrated**
+
+- Top-N countries by total vaccinations, vaccination rate per 100 and booster doses
+- Regional rollups with `GROUP BY WHO_REGION`: `SUM`, `AVG`, `COUNT(DISTINCT COUNTRY)`
+- **NULL handling** (`IS NOT NULL`) before ranking so missing values do not distort results
+- Finding countries with zero boosters (`WHERE ... = 0`)
+- Aliasing with quoted and bracketed identifiers for readable output columns
+- Recency checks using `ORDER BY DATE_UPDATED DESC`
+
+---
+
+## 4. Pet Store Table Lifecycle (Fundamentals)
+
+Walks through the full lifecycle of two related tables (`PETSALE`, `PET`).
+
+- **DDL:** `CREATE TABLE`, `ALTER TABLE ... ADD COLUMN`, `DROP COLUMN`, `CHANGE COLUMN` (rename and retype), `TRUNCATE TABLE`, `DROP TABLE`
+- **DML:** multi-row `INSERT`, `UPDATE ... JOIN`
+- Re-runnable: `DROP TABLE IF EXISTS` at the top; labeled `SELECT` checkpoints after each change
+
+---
+
+## SQL Skills Index
+
+`SELECT / WHERE / ORDER BY / LIMIT` · `GROUP BY` · aggregates · `JOIN` (inner, left, self) · subqueries · window functions (`RANK() OVER`) · `CASE` · `CAST` · views · constraints (`PK`, `FK`, `UNIQUE`, `CHECK`) · indexes · DDL / DML · MySQL and SQLite dialects
+
+A larger SQL-based pipeline (staging table, star schema, data-quality queries and analytic views) lives in [`../Customer_Shopping_Trends_.ipynb`](../Customer_Shopping_Trends_.ipynb).

@@ -1,15 +1,20 @@
-# Abenezer Bekele - Data Analyst Portfolio
+# Abenezer Bekele | Data Analyst & Data Engineer Portfolio
 
-Hello! I'm a data analyst skilled in using Python, R, SQL, and Excel to transform complex data into clear, actionable insights. This repository showcases my project work, demonstrating the complete data analysis lifecycle.
+I turn raw data into reliable, analysis-ready datasets and clear business answers. This repository holds my project work across **SQL, Python, R, Excel and Power BI**, covering both sides of the job:
+
+- **Analytics:** cleaning, exploratory analysis, KPI dashboards, statistical modeling, storytelling.
+- **Data engineering:** dimensional modeling, ETL/ELT pipelines, data-quality checks, schema design with constraints, indexes and views.
+
+> Resume-ready bullets for every project are in [`RESUME_BULLETS.md`](RESUME_BULLETS.md).
 
 ---
 
 ## Education & Certifications
 
-*   **Bachelor of Science in Computer Science and Information Systems**
+*   **B.S. in Computer Science and Information Systems**, University of Wisconsin - River Falls (Dec 2024)
 *   **IBM Data Science Professional Certificate**
-*   **IBM Data Analysis with python**
-*   **IBM Data Visualization with python**
+*   **IBM Data Analysis with Python**
+*   **IBM Data Visualization with Python**
 *   **IBM Data Analysis Fundamentals Certificate**
 *   **IBM Databases and SQL for Data Science with Python**
 
@@ -17,62 +22,98 @@ Hello! I'm a data analyst skilled in using Python, R, SQL, and Excel to transfor
 
 ## Technical Skills
 
-*   **Languages:** Python, R, SQL, VBA
-*   **Core Libraries:** Pandas, Scikit-learn, Tidyverse (dplyr, ggplot2), Matplotlib, Folium, Plotly
-*   **Databases:** SQL (Joins, CTEs, Window Functions, DDL/DML, Views)
-*   **Tools:** Excel (PivotTables, Power Query, Macros), Jupyter Notebook, Git, GitHub
+| Area | Tools |
+|---|---|
+| **Languages** | Python, SQL (SQLite and MySQL dialects), R, DAX, VBA |
+| **Data analysis** | pandas, NumPy, tidyverse (dplyr, ggplot2, lubridate, janitor), statistical summaries, feature engineering |
+| **Machine learning** | scikit-learn (pipelines, `GridSearchCV`, logistic regression, decision trees, random forest, SVM, K-fold CV), PCA |
+| **Visualization & BI** | Power BI (DAX, Power Query), Excel dashboards (PivotTables, slicers), Matplotlib, Seaborn, Plotly, ggplot2 |
+| **Data engineering** | Star-schema modeling, Python + SQL ETL, staging and idempotent reloads, data-quality and referential-integrity checks, `PRIMARY/FOREIGN KEY` and `CHECK` constraints, indexes, views, web scraping and API ingestion (`requests`, BeautifulSoup, `yfinance`) |
+| **Databases** | SQLite, MySQL; joins (including self-join), subqueries, window functions (`RANK() OVER`), `CASE`, aggregation, views, DDL/DML |
+| **Workflow** | Jupyter / Colab, Git, GitHub |
 
 ---
 
-## Portfolio Projects
+## Featured Projects
 
-### 📂 Jupyter (Python)
+| # | Project | Stack | Shows | Best for |
+|---|---|---|---|---|
+| 1 | [**Customer Shopping Trends ETL pipeline**](Customer_Shopping_Trends_.ipynb) | Python, pandas, SQLite, SQL | Extract, clean, load into a star schema, data-quality gates, analytic views | Data engineer / analyst |
+| 2 | [**Plant Co. Sales Dashboard**](Power%20BI/Readme.md) | Power BI, DAX, Power Query | Star-schema model, YTD vs PYTD time intelligence, dynamic metric selector | Analyst / BI |
+| 3 | [**HR Database Design**](SQL/HR_Database_Script.sql) | MySQL | Normalized 5-table schema, constraints, indexes, analytical views | Data engineer |
+| 4 | [**Coffee Shop Sales Dashboard**](excel/Coffee%20Shop%20Sales.xlsx) | Excel | 149K-row dataset, 5 PivotTables, slicer-driven dashboard | Analyst |
 
-*   [**Chicago Urban Analysis:**](https://github.com/AbenezerYBekele/data-analyst/blob/main/jupyter/Chicago%20Urban%20Analysis.ipynb)
-    *   Segmented Chicago neighborhoods using **K-Means clustering** and the **Foursquare API**, visualizing the results with **Folium** maps.
+---
 
-*    [**Stock Market EDA (Tesla vs. GameStop):**](https://github.com/AbenezerYBekele/data-analyst/blob/main/jupyter/Exploratory-Data-Analysis-of-Stock-Market%20Trends.ipynb)
-    *   Performed a comparative analysis of stock trends, contrasting fundamental growth with market sentiment using data from the **yfinance API**.
+## All Projects
 
-*    [**Used Cars Data Wrangling:**](https://github.com/AbenezerYBekele/data-analyst/blob/main/jupyter/Data%20Wrangling%20Used%20Cars%20Pricing.ipynb)
-    *   Executed a full data cleaning and feature engineering pipeline on a raw dataset using **pandas**, featuring imputation, normalization, and one-hot encoding.
+### 📂 [Python / Jupyter](jupyter/readme.md)
 
-*    [**Medicaid Coverage Analysis:**](https://github.com/AbenezerYBekele/data-analyst/blob/main/jupyter/Medicaid_Coverage_Analysis_(Python).ipynb)
-    *   Analyzed public health data to identify key trends and disparities in healthcare coverage, presenting findings with **Matplotlib/Seaborn**.
+*   [**Customer Shopping Trends: ETL to Star Schema**](Customer_Shopping_Trends_.ipynb): Cleaned 3,900 purchase records, loaded a SQLite star schema (1 fact + 4 dimensions), ran automated data-quality checks (0 invalid amounts, 0 invalid ratings, 0 orphan keys) and built four analytic views.
+*   [**Chicago Socioeconomic & Crime Analysis (SQL in Python)**](jupyter/Chicago%20Urban%20Analysis.ipynb): Loaded three public datasets (census, schools, crime) into SQLite with pandas and explored them with SQL (filtering, aggregation, ranking) and Seaborn charts.
+*   [**Stock Market EDA: Tesla vs. GameStop**](jupyter/Exploratory-Data-Analysis-of-Stock-Market%20Trends.ipynb): Combined `yfinance` price history with revenue scraped from the web (BeautifulSoup) and compared fundamentals against sentiment-driven price moves.
+*   [**Used Cars Data Wrangling**](jupyter/Data%20Wrangling%20Used%20Cars%20Pricing.ipynb): Full cleaning and feature-engineering pipeline in pandas: placeholder handling, mean/mode imputation, unit conversion, normalization, binning, one-hot encoding, export of a clean CSV.
+*   [**Medicaid Coverage Analysis**](jupyter/Medicaid_Coverage_Analysis_(Python).ipynb): Explored 1,944 survey estimates (1984-2019) with pivot tables, heatmaps and grouped summaries.
 
-### 📂 SQL
+### 📂 [Data Lab (Machine Learning)](Data%20Lab/readme.md)
 
-*    [**COVID-19 Vaccinations & Deaths Analysis:**](https://github.com/AbenezerYBekele/data-analyst/blob/main/SQL/covid-19%20vaccine.sql)
-    *   Analyzed pandemic data using advanced SQL, including **Window Functions** to create rolling counts and **CTEs** for vaccination percentage calculations.
+*   [**Titanic Survival Prediction**](Data%20Lab/Titanic_Survival_Prediction.ipynb): `ColumnTransformer` + `Pipeline`, stratified `GridSearchCV`; Random Forest vs Logistic Regression (82% test accuracy on 179 held-out passengers).
+*   [**Drug Classification, Decision Tree**](Data%20Lab/drug_decision_tree.ipynb): 98.3% test accuracy; depth trade-off experiment and extracted decision rules.
+*   [**Customer Churn, Logistic Regression**](Data%20Lab/Customer_Churn_Logistic_Regression.ipynb): Log loss 0.548 with coefficient-based interpretation; honest evaluation of low churn recall.
+*   [**Credit Card Fraud Detection**](Data%20Lab/credit_card_fraud_detection.ipynb): Class-imbalance handling for Decision Tree vs SVM (saved run uses a synthetic stand-in dataset; see note in the folder README).
+*   [**PCA Analysis**](Data%20Lab/PCA_Analysis_Abenezer_Y_Bekele.ipynb): Variance structure, scree/cumulative variance, 2-D projection (95.8% of Iris variance in 2 components).
 
-*    [**Global Obesity Trends Analysis:**](https://github.com/AbenezerYBekele/data-analyst/blob/main/SQL/Obesitysql.sql)
-    *   Identified year-over-year global obesity trends by implementing a **Self-Join** to compare sequential data points.
+### 📂 [SQL](SQL/readme.md)
 
-*    [**HR Analytics Database Schema:**](https://github.com/AbenezerYBekele/data-analyst/blob/main/SQL/HR_Database_Script.sql)
-    *   Designed and built a normalized HR database from scratch, optimizing it with **Indexes** and creating analytical **Views**.
+*   [**HR Database Schema**](SQL/HR_Database_Script.sql): Five related tables with primary/foreign keys, `UNIQUE` and `CHECK` constraints, four indexes, and two analytical views (`view_employee_details`, `view_department_salary_summary`).
+*   [**US Obesity by State**](SQL/Obesitysql.sql): Aggregates, `RANK() OVER`, top/bottom-N, median via subquery, `CASE` bucketing and `GROUP BY` on the bucket.
+*   [**WHO COVID-19 Vaccination Data**](SQL/covid-19%20vaccine.sql): Country and region rollups with `SUM`/`AVG`/`COUNT(DISTINCT)`, NULL handling and top-N rankings.
+*   [**Pet Store Table Lifecycle**](SQL/PatSale.sql): `CREATE`, `INSERT`, `ALTER` (add/drop/rename column), `UPDATE ... JOIN`, `TRUNCATE`, `DROP`.
 
-*    [**Pet Store Database Management:**](https://github.com/AbenezerYBekele/data-analyst/blob/main/SQL/PatSale.sql)
-    *   Demonstrated the full table lifecycle using **DDL** (`CREATE`, `ALTER`, `DROP`) and **DML** (`INSERT`, `UPDATE`).
+### 📂 [R](R%20code/Readme.md)
 
-### 📂 R
+*   [**Washington State Art Collection**](R%20code/Washington_Art%20(%20R%20code).R): Cleaned and analyzed 5,057 artwork records with the tidyverse: de-duplication, year extraction with `stringr`, grouped summaries and `ggplot2` charts.
+*   [**Minneapolis Rental Licenses**](R%20code/rentalLicenses.R): Date feature engineering with `lubridate` (license duration, year/month/weekday) and time-series and community-level charts.
 
-*    [**Washington State Art Collection Analysis:**](https://github.com/AbenezerYBekele/data-analyst/blob/main/R%20code/Washington_Art%20(%20R%20code).R) 
-    *   Analyzed the state's art collection using the **Tidyverse**, focusing on data cleaning (`dplyr`) and creating visualizations (`ggplot2`).
+### 📂 [Excel](excel/README.md)
 
-*    [**Minneapolis Rental Licenses Analysis:**](https://github.com/AbenezerYBekele/data-analyst/blob/main/R%20code/rentalLicenses.R) 
-    *   Analyzed rental market trends, performing feature engineering on dates with **lubridate** and creating time-series visualizations.
+*   [**Coffee Shop Sales Dashboard**](excel/Coffee%20Shop%20Sales.xlsx): 149,116 transactions (Jan-Jun 2023, 3 stores), 5 PivotTables, 6 charts and a slicer on a single dashboard sheet.
+*   [**Bike Sales Dashboard**](excel/BikeSales.xlsx): 1,000 customer records, 4 PivotTables, 7 charts and slicers analyzing who buys bikes.
+*   [**Vehicle Management**](excel/vehicle%20management.xlsx): 71-vehicle fleet analyzed with AutoFilter, Subtotals, multi-key sorting and PivotTables.
 
-### 📂 Excel
+### 📂 [Power BI](Power%20BI/Readme.md)
 
-*   [**Coffee Shop Sales Dashboard:**](https://github.com/AbenezerYBekele/data-analyst/blob/main/excel/Coffee%20Shop%20Sales.xlsx) 
-    *   Created a dynamic sales dashboard using **PivotTables** and charts to track KPIs and visualize customer behavior.
+*   [**Plant Co. Sales Performance Dashboard**](Power%20BI/Readme.md): Star-schema model, DAX time intelligence (`TOTALYTD`, `SAMEPERIODLASTYEAR`) and a `SWITCH`-driven metric selector over 2022-2024 data.
 
-*   [**Bike Sales Analysis & Automation:**](https://github.com/AbenezerYBekele/data-analyst/blob/main/excel/BikeSales.xlsx) 
-    *   Analyzed sales data and automated reporting tasks with **macros and VBA**, improving efficiency by 30%.
+---
+
+## Repository Layout
+
+```
+Data-Analyst/
+├── Customer_Shopping_Trends_.ipynb   # ETL pipeline: raw data -> SQLite star schema
+├── Power BI/                         # .pbix dashboard + write-up
+├── SQL/                              # HR schema, obesity, COVID vaccination, pet store scripts
+│   └── HR/                           # MySQL dump of the sample HR dataset
+├── excel/                            # three Excel workbooks + write-up
+├── R code/                           # two tidyverse analyses + data
+├── jupyter/                          # Python analysis notebooks
+└── Data Lab/                         # machine-learning notebooks
+```
+
+## Running the Notebooks
+
+Most notebooks download their data from a public URL, so they run in Google Colab or a local Jupyter environment with:
+
+```bash
+pip install pandas numpy matplotlib seaborn scikit-learn sqlalchemy yfinance beautifulsoup4 requests plotly ipython-sql
+```
+
+Exceptions: `credit_card_fraud_detection.ipynb` falls back to synthetic data unless `creditcard.csv` is placed next to it, and `Medicaid_Coverage_Analysis_(Python).ipynb` expects `Medicaid_coverage_2025.csv` (not included in this repo).
 
 ---
 
 ## Contact
 
-*   **LinkedIn:** [LinkedIn Profile ](https://www.linkedin.com/in/abenezer-bekele/)
-*   **Email:** [Email](abenezerYbekele@gmail.com)
+*   **LinkedIn:** [linkedin.com/in/abenezer-bekele](https://www.linkedin.com/in/abenezer-bekele/)
+*   **Email:** [abenezerYbekele@gmail.com](mailto:abenezerYbekele@gmail.com)
