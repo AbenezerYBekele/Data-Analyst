@@ -5,7 +5,7 @@ library(dplyr)
 
 
 
-art_Data <- read_csv("Washington_s_State_Art_Collection_2023-10-281.csv")
+art_Data <- read_csv("Washington_s_State_Art_Collection_2023-10-28.csv")
  
 art_Data |> 
   glimpse()

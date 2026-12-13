@@ -16,24 +16,26 @@ An interactive Power BI dashboard that analyzes Plant Co.'s Sales, Gross Profit,
 |---|---|
 | **Objective** | Give management a single view of YTD vs. PYTD performance and show where growth or decline originates |
 | **Period** | January 2022 to April 2024 |
-| **Data volume** | 2,440 transactions, 949 accounts across 50 countries, 1,000 products |
-| **Source** | Excel workbook (`Accounts`, `Plant_FACT`, `Plant_Hierarchy` sheets) |
+| **Data volume** | 2,440 transactions, 948 accounts (plus 1 record with a missing `Account_id`) across 50 countries, 1,000 products |
+| **Source** | Excel workbook (`Accounts`, `Plant_FACT`, `Plant_Hierarchy` sheets); not included in the repo |
 | **Deliverable** | One-page interactive report with a dynamic metric selector |
 
 ---
 
 ## Key Findings
 
-| Year | YTD Gross Profit | GP % | Change vs. PYTD |
+| Period | Gross Profit | GP % | Change vs. prior period |
 |---|---|---|---|
-| 2022 | $5.42M | 40.09% | n/a (first year of data) |
-| 2023 | $5.15M | 39.62% | -$265.3K |
-| 2024 (through Apr 14) | $1.40M | 39.15% | -$77.6K |
+| 2022 (full year) | $5.42M | 40.09% | n/a (first year of data) |
+| 2023 (full year) | $5.15M | 39.62% | -$265.3K |
+| 2024 (Jan 1 to Apr 14) | $1.40M | 39.15% | -$77.6K (vs. Jan 1 to Apr 14, 2023) |
+
+The 2022 and 2023 rows are full-year totals (the report's year-end YTD); 2024 is a partial year because the data ends on April 14, 2024. All figures were re-verified against the model's data.
 
 - **China is the largest driver of the 2023 decline**, with a gross profit drop of about $405K, followed by Sweden and the United States.
-- **Volume held up while profit fell.** 2023 quantity rose to 555.7K units (up 17.1K), so the gross profit decline points to margin and product-mix pressure rather than lower demand.
-- **Margins eroded gradually**, from 40.09% to 39.62% to 39.15% over the three periods.
-- **2024 is trending below 2023** on both gross profit and quantity (-12.4K units) for the same Jan to Apr 14 window.
+- **Volume held up while profit fell.** 2023 quantity rose to 555.7K units (up 17.1K) while average realized revenue per unit fell from $25.08 to $23.39 (-6.7%), so the gross profit decline points to price and product-mix pressure rather than lower demand.
+- **Full-year margin slipped** from 40.09% (2022) to 39.62% (2023).
+- **2024 is trending below 2023** for the same Jan 1 to Apr 14 window: gross profit -$77.6K, quantity -12.4K units, and GP% 39.15% vs 39.80%.
 
 ---
 
@@ -107,7 +109,7 @@ YTD VS PYTD = [S_YTD] - [S_PYTD]
 
 - Imported three Excel sheets and promoted headers.
 - Enforced data types for dates, numeric fields, and IDs.
-- Removed duplicate accounts on `Account_id`.
+- Prepared `Dim_Accounts` keyed on `Account_id` (one source record has a blank `Account_id`; see Roadmap).
 - Standardized column names (for example, `latitude2` to `latitude`).
 - Built the `slc_Values` helper table for the metric selector.
 
@@ -115,20 +117,36 @@ YTD VS PYTD = [S_YTD] - [S_PYTD]
 
 ## Skills Demonstrated
 
-- Dimensional modeling (star schema, relationships, disconnected tables)
+**Analytics**
 - DAX time intelligence (`TOTALYTD`, `SAMEPERIODLASTYEAR`) and variable-based measures
 - Dynamic reporting with `SWITCH` and `SELECTEDVALUE`
-- Data cleaning and transformation in Power Query
-- Dashboard design and business storytelling (variance analysis, drill-down)
+- Variance analysis and drill-down storytelling (waterfall, treemap, scatter, combo charts)
+
+**Data engineering / modeling**
+- Dimensional modeling: star schema with a fact table, dimensions, a date table and a disconnected helper table
+- Data cleaning and shaping in Power Query: type enforcement, de-duplication on a business key, column standardization
+- Measure governance: one central `_Measures` table organized into Base / YTD / PYTD / SWITCH display folders
+- Source-to-report flow: Excel source, Power Query transforms, in-memory model, interactive report
+
+---
+
+## Resume Bullets
+
+- Built an interactive Power BI report over 2,440 transactions, 948 accounts and 1,000 products across 50 countries, comparing YTD vs. PYTD Sales, Gross Profit and Quantity for 2022-2024.
+- Designed a star-schema data model (fact table, account and product dimensions, date table) and wrote DAX time-intelligence measures (`TOTALYTD`, `SAMEPERIODLASTYEAR`) that drive KPI cards, a waterfall, treemap, combo chart and scatter plot.
+- Implemented a single-slicer metric selector (`SWITCH` + `SELECTEDVALUE` on a disconnected table) so one report page serves three metrics, with dynamic titles.
+- Showed that the 2023 full-year gross-profit decline (-$265K) came with higher volume (+17.1K units), pointing to margin and product-mix pressure rather than weaker demand, and traced the largest country-level drop to China (about -$405K).
 
 ---
 
 ## Getting Started
 
 1. Clone the repository:
-
-2. Open `Bi_projects.pbix` in [Power BI Desktop](https://github.com/AbenezerYBekele/Data-Analyst/blob/main/Power%20BI/Bi%20projects.pbix).
-3. If data does not load, update the source: **Home > Transform data > Data source settings > Change Source**, then point to your local copy of `Plant_DTS.xls` and click **Refresh**.
+   ```bash
+   git clone https://github.com/AbenezerYBekele/Data-Analyst.git
+   ```
+2. Open [`Power BI/Bi projects.pbix`](Bi%20projects.pbix) in Power BI Desktop (Windows).
+3. The source workbook (`Plant_DTS.xls`, with `Accounts`, `Plant_FACT` and `Plant_Hierarchy` sheets) is **not stored in this repo**. If data does not load, go to **Home > Transform data > Data source settings > Change Source**, point to your local copy and click **Refresh**.
 4. Use the year and metric slicers, then drill into the waterfall and treemap.
 
 ---
@@ -139,7 +157,7 @@ YTD VS PYTD = [S_YTD] - [S_PYTD]
 - Add a map visual using account coordinates
 - Add forecasting for profit and quantity
 - Publish to Power BI Service with scheduled refresh
-- Convert the `Dim_Accounts` to `Fact_Sales` relationship to one-to-many, single direction
+- Fix the blank `Account_id` record in `Dim_Accounts`, then convert the `Dim_Accounts` to `Fact_Sales` relationship (currently many-to-many, both directions) to one-to-many, single direction
 
 ---
 

@@ -1,140 +1,69 @@
-# Principal Component Analysis (PCA) Project
-  
-**Project Type:** Data Analysis / Dimensionality Reduction  
-**Tools:** Python, Pandas, NumPy, Scikit-Learn, Matplotlib, Seaborn, Jupyter Notebook  
+# Data Lab: Machine Learning Projects
 
-## Project Overview
+Five scikit-learn notebooks covering classification, imbalanced data, model tuning and dimensionality reduction. Each follows the same habits: split before preprocessing, evaluate on held-out data, and report limitations.
 
-This project demonstrates the use of **Principal Component Analysis (PCA)** to reduce the dimensionality of a dataset while preserving as much variance as possible. PCA helps simplify complex datasets, improve visualization, and support downstream machine learning tasks.
+| Project | Technique | Headline result | Notebook |
+|---|---|---|---|
+| Titanic Survival | Random Forest and Logistic Regression in a `Pipeline` with `GridSearchCV` | 82% test accuracy (179 passengers); 84.7% best CV accuracy (Random Forest) | [`Titanic_Survival_Prediction.ipynb`](Titanic_Survival_Prediction.ipynb) |
+| Drug Classification | Decision Tree (entropy, depth 4) | 98.3% test accuracy (59/60); 95% at depth 3 | [`drug_decision_tree.ipynb`](drug_decision_tree.ipynb) |
+| Customer Churn | Logistic Regression + `StandardScaler` | Log loss 0.548; accuracy 0.72 | [`Customer_Churn_Logistic_Regression.ipynb`](Customer_Churn_Logistic_Regression.ipynb) |
+| Credit Card Fraud | Decision Tree vs SVM on 0.17% fraud rate | See data note below | [`credit_card_fraud_detection.ipynb`](credit_card_fraud_detection.ipynb) |
+| PCA | Principal Component Analysis | 95.8% of Iris variance in 2 components | [`PCA_Analysis_Abenezer_Y_Bekele.ipynb`](PCA_Analysis_Abenezer_Y_Bekele.ipynb) |
 
-The analysis was performed using **Python and Scikit-Learn** within a **Jupyter Notebook**, including data preprocessing, feature scaling, PCA transformation, and visualization of the results.
-
----
-
-## Objectives
-
-- Perform exploratory data analysis (EDA)
-- Prepare and standardize the dataset for analysis
-- Apply Principal Component Analysis (PCA)
-- Analyze explained variance
-- Visualize the principal components
-- Interpret patterns in the dataset
+**Common stack:** Python, pandas, NumPy, scikit-learn, Matplotlib, Seaborn, Jupyter
 
 ---
 
-## Technologies Used
+## 1. Titanic Survival Prediction
 
-- **Python**
-- **Pandas** – data manipulation and preprocessing
-- **NumPy** – numerical operations
-- **Scikit-Learn** – PCA implementation
-- **Matplotlib / Seaborn** – data visualization
-- **Jupyter Notebook** – analysis environment
+End-to-end classification pipeline predicting survival from 891 passenger records (38.4% survived).
+
+- **Leak-free preprocessing:** `ColumnTransformer` with median imputation + scaling for numeric features and mode imputation + one-hot encoding (`handle_unknown='ignore'`) for categoricals, all fitted inside the pipeline.
+- **Feature decisions documented:** dropped `deck` (over 75% missing) and `alive` (target leakage).
+- **Imbalance-aware validation:** stratified train/test split and `StratifiedKFold` cross-validation.
+- **Two tuned models:** Random Forest (best params: depth 10, 50 trees, min split 5) and Logistic Regression; compared on the same split.
+- **Interpretation:** feature importances vs coefficient magnitudes; flags multicollinearity between `sex`, `who` and `adult_male` as the reason the two rankings disagree.
+- **Next steps listed:** group-median age imputation, interaction features, ROC-AUC, gradient boosting.
+
+## 2. Drug Classification with a Decision Tree
+
+Predicts which of 5 drugs (A, B, C, X, Y) suits a patient from age, sex, blood pressure, cholesterol and sodium-to-potassium ratio.
+
+- EDA and correlation analysis identify `Na_to_K` and blood pressure as the strongest drivers.
+- 70/30 split with a fixed random state; entropy criterion with `max_depth=4` to limit overfitting.
+- **98.33% test accuracy** (1 error in 60); confusion matrix and a plotted tree.
+- Translates the tree into plain-language rules (for example, `Na_to_K > 14.6` leads to Drug Y).
+- **Depth experiment:** depth 3 drops accuracy to 95% but simplifies the model, illustrating the interpretability vs accuracy trade-off.
+
+## 3. Telecom Customer Churn (Logistic Regression)
+
+Predicts churn for 200 customers from 7 features (tenure, age, address, income, education, employment, equipment). Churn rate: 29%.
+
+- `StandardScaler` so coefficients are comparable; stratified 80/20 split.
+- **Log loss 0.548** on 40 held-out customers; accuracy 0.72.
+- **Strongest coefficients:** `employ` (-0.84) and `tenure` (-0.62) lower churn risk; `equip` (+0.44) raises it.
+- **Honest limitation:** churn recall is only 0.42 (precision 0.56) at the default threshold, so the model misses most churners. Threshold tuning, class weights or a larger sample are the next steps.
+
+## 4. Credit Card Fraud Detection (Imbalanced Classification)
+
+Compares a class-weighted Decision Tree and a class-balanced linear SVM on a dataset where fraud is about 0.17% of transactions.
+
+- Stratified 70/30 split, `Time` and `Amount` standardized, sample weights and `class_weight='balanced'` for imbalance.
+- Evaluated with ROC-AUC, precision, recall, F1, ROC curves and confusion matrices rather than accuracy.
+- Compares training time as well as quality (Decision Tree 0.76s vs SVM 18.4s).
+
+> **Data note:** the Kaggle `creditcard.csv` file (284,807 rows) is not stored in this repo. When it is missing, the notebook generates a **40,000-row synthetic dataset** with the same schema and fraud rate, and **the saved outputs come from that synthetic run** (SVM ROC-AUC 0.995 / recall 0.90; Decision Tree ROC-AUC 0.845 / recall 0.70; precision about 0.10 for both). Do not quote these as results on real card data. To reproduce on the real data, download the file from Kaggle (*mlg-ulb/creditcardfraud*), place it next to the notebook and re-run.
+
+## 5. Principal Component Analysis
+
+Builds intuition for PCA and applies it to real data.
+
+- 2-feature synthetic example: PC1 explains 91.1% of variance; projections and component axes plotted.
+- **Iris dataset (4 features):** standardized with `StandardScaler`; the first 2 components retain **95.8%** of the variance and separate the three species in a 2-D scatter plot.
+- Full PCA with cumulative explained variance to choose the number of components.
 
 ---
 
-## Project Workflow
+## Skills Demonstrated
 
-1. **Data Loading**
-   - Import dataset and inspect its structure
-2. **Data Cleaning**
-   - Handle missing values
-   - Prepare features for analysis
-3. **Feature Scaling**
-   - Standardize features using `StandardScaler`
-
-4. **Apply PCA**
-   - Use `sklearn.decomposition.PCA`
-   - Reduce dimensionality of the dataset
-
-5. **Variance Analysis**
-   - Evaluate explained variance ratio
-   - Determine optimal number of principal components
-
-6. **Visualization**
-   - Plot principal components
-   - Visualize variance explained by components
----
-
-## Key Insights
-
-- PCA successfully reduced the number of variables while retaining most of the dataset’s variance.
-- Dimensionality reduction improved interpretability and visualization of the dataset.
-- Principal components revealed hidden patterns among the original variables.
-
-# Drug Classification Using Decision Trees
-
-## Overview
-This project builds a **Decision Tree classification model** to predict the most suitable drug for patients based on medical attributes such as age, sex, blood pressure, cholesterol level, and sodium-to-potassium ratio.
-
-## Objectives
-- Perform basic data exploration and preprocessing
-- Encode categorical variables for machine learning
-- Train a **Decision Tree Classifier**
-- Evaluate model performance
-- Visualize the decision tree
-
-## Dataset Features
-- Age
-- Sex
-- Blood Pressure
-- Cholesterol
-- Na_to_K (Sodium-to-Potassium Ratio)
-
-**Target:** Drug type (A, B, C, X, Y)
-
-## Tools & Libraries
-- Python
-- Pandas
-- NumPy
-- Scikit-learn
-- Matplotlib
-
-## Result
-The model successfully classifies the appropriate drug based on patient characteristics and demonstrates how decision trees can support data-driven healthcare decisions.
-
-
-# Titanic survival prediction
-
-This project builds a production-style binary classification pipeline to predict whether a Titanic passenger survived. It showcases an end-to-end machine learning workflow using scikit-learn  from exploratory analysis and feature engineering through hyperparameter tuning and model evaluation.
-
-![Python](https://img.shields.io/badge/Python-3.8%2B-3776ab?logo=python&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-1.x-f89939?logo=scikit-learn&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-22c55e)
-
-## What's Inside
-
-- `ColumnTransformer` pipeline with median/mode imputation, scaling, and one-hot encoding
-- `GridSearchCV` + `StratifiedKFold` to tune both models while respecting class imbalance
-- Classification reports, confusion matrices, and feature importance visualizations
-- Side-by-side model comparison (~82% test accuracy for both)
-  
-
-Two classifiers are trained, tuned, and compared:
-- **Random Forest** with feature importance analysis
-- **Logistic Regression** with coefficient magnitude analysis
-
-Key techniques demonstrated: stratified train/test splitting, `ColumnTransformer` preprocessing pipelines (median/mode imputation, standard scaling, one-hot encoding), `GridSearchCV` with `StratifiedKFold` cross-validation, and confusion matrix + classification report evaluation.
-
-# Telecom Customer Churn Prediction
-
-Logistic Regression model that predicts whether a telecom customer will leave based on demographic and service-usage data.
-
-## Overview
-- **Dataset:** IBM Telco Churn — 200 customers, 7 features (tenure, age, address, income, education, employment, equipment)
-- **Model:** Logistic Regression with StandardScaler preprocessing
-- **Result:** Log Loss of ~0.54 on a held-out 20% test set
-
-## Key Findings
-- `equip` and `tenure` are the strongest predictors of churn
-- Customers with longer tenure are significantly less likely to churn
-- StandardScaler was critical due to large differences in feature scale (e.g. income vs. education level)
-
-## Tech Stack
-`Python` `scikit-learn` `pandas` `NumPy` `Matplotlib`
-
-## Files
-| File | Description |
-|------|-------------|
-| `Customer_Churn_Logistic_Regression.ipynb` | Full analysis with visualizations |
-| `logistic_regression_churn.py` | Clean standalone script |
+Supervised classification · `Pipeline` / `ColumnTransformer` · hyperparameter tuning (`GridSearchCV`) · stratified sampling and cross-validation · class-imbalance handling · model evaluation (accuracy, precision/recall/F1, ROC-AUC, log loss, confusion matrix) · feature importance and coefficient interpretation · dimensionality reduction · communicating limitations

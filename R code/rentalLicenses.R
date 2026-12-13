@@ -5,7 +5,7 @@ library(janitor)
 library(dplyr)
 library(ggplot2)
 
-rental_Data <- read_csv("Active_Rental_Licenses.csv")
+rental_Data <- read_csv("Minneapolis Active Rental Licenses.csv")
 
 rental_Data |> 
   glimpse()
@@ -54,12 +54,12 @@ rental_Data <- rental_Data |>
   mutate(week_day_issued = wday(issue_date, label = TRUE)) 
 
 
-rental_Data <- rental_Data |>
+community_counts <- rental_Data |>
   group_by(community_desc) |>
   summarize(number_of_properties = n()) |>
   arrange(desc(number_of_properties))
 
-print(rental_Data)
+print(community_counts)
 
 
 rental_Data |>
