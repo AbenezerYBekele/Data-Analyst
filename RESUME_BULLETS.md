@@ -37,9 +37,9 @@ Every figure below comes from an output saved in this repo or was recomputed fro
 ## Plant Co. Sales Dashboard *(Power BI, DAX, Power Query)*
 
 **Data Analyst / BI**
-- Designed an interactive Power BI report over 2,440 transactions, 949 accounts and 1,000 products across 50 countries (2022-2024), comparing YTD vs PYTD Sales, Gross Profit and Quantity.
+- Designed an interactive Power BI report over 2,440 transactions, 948 accounts and 1,000 products across 50 countries (2022-2024), comparing YTD vs PYTD Sales, Gross Profit and Quantity.
 - Wrote DAX time-intelligence measures (`TOTALYTD`, `SAMEPERIODLASTYEAR`) and a `SWITCH`/`SELECTEDVALUE` metric selector so one page serves three KPIs with dynamic titles.
-- Diagnosed a $265K YTD gross-profit decline in 2023 as margin and mix pressure (volume was up 17.1K units), with China the largest contributor (about -$405K).
+- Diagnosed the $265K full-year 2023 gross-profit decline as price and mix pressure (volume up 17.1K units while revenue per unit fell 6.7%), with China the largest contributor (about -$405K).
 
 **Data Engineer / Analytics Engineer**
 - Modeled the data as a star schema (fact, account and product dimensions, date table, disconnected selector table) and organized all measures into a governed `_Measures` table with display folders.
@@ -78,7 +78,7 @@ Every figure below comes from an output saved in this repo or was recomputed fro
 
 **Data Analyst**
 - Wrote SQL to rank US states by obesity rate with `RANK() OVER`, compute a median with a subquery, and bucket states into High / Moderate / Low tiers with `CASE` and `GROUP BY`.
-- Aggregated WHO vaccination data by region (`SUM`, `AVG`, `COUNT(DISTINCT)`) with NULL-safe top-N rankings.
+- Aggregated WHO vaccination data by region (`SUM`, `AVG`, `COUNT(DISTINCT)`) with NULL-safe top-N rankings, and used CTEs and window functions (`RANK() OVER (PARTITION BY ...)`, partitioned `SUM`) to rank countries within regions, compute each country's share of its region and flag above-average performers; packaged the regional rollup as a reusable view.
 
 ---
 
@@ -113,7 +113,8 @@ Every figure below comes from an output saved in this repo or was recomputed fro
 ## Before you send a resume: check these
 
 1. **Credit card fraud notebook uses synthetic data in its saved run.** Describe it as "imbalanced-classification workflow" and do not quote its ROC-AUC (0.995) as real-world performance unless you re-run it on the Kaggle file.
-2. **No VBA/macros exist in this repo.** `BikeSales.xlsx` is a macro-free workbook, so the old "automated reporting with VBA, improving efficiency by 30%" claim was removed. Only keep VBA on your resume if you can show it elsewhere.
-3. **Power BI figures** (2,440 transactions, $265K, China -$405K, etc.) come from the project write-up; the source workbook is not in the repo. Reopen the `.pbix` and confirm before interviews.
+2. **No VBA/macros exist in this repo.** `BikeSales.xlsx` is a macro-free workbook, so the old "automated reporting with VBA, improving efficiency by 30%" claim was removed, and VBA was dropped from the skills table in the README. Add it back to your resume only if you can show it elsewhere.
+3. **Power BI figures** (2,440 transactions, 948 accounts, $265K, China -$405K, etc.) were re-verified against the data inside the `.pbix`. Note the model still has one account record with a blank `Account_id` and a many-to-many Accounts-to-Sales relationship; be ready to say how you would clean that up.
 4. **Be ready to explain scale.** The pipeline processes 3,900 rows in SQLite. Say "designed for" and "pattern" rather than implying production volume. If you want to go further for DE roles, the natural next steps are: orchestration (Airflow or cron), incremental loads, a cloud warehouse (BigQuery, Snowflake or Redshift), dbt-style tests and a `dim_date` table.
-5. **The SQL scripts do not use CTEs.** The old COVID write-up claimed CTEs, window-function rolling sums and a join of two tables; those are not in `covid-19 vaccine.sql`. Add them to the script before claiming them.
+5. **COVID SQL:** the CTE and window-function queries and the view are now in `covid-19 vaccine.sql` (syntax-tested on a stand-in table with the same columns, not on the original WHO file). The table has no daily history, so do not claim rolling totals or a two-table join.
+6. **Re-run two notebooks when you have the data.** `Chicago Urban Analysis.ipynb`: the two repaired SQL cells (most crime incidents by community area; highest hardship index) have no saved output yet. `Medicaid_Coverage_Analysis_(Python).ipynb`: the date conversion was fixed and the three outputs it had corrupted were cleared; re-run top to bottom with `Medicaid_coverage_2025.csv` to regenerate the trend chart.

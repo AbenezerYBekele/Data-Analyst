@@ -24,12 +24,12 @@ I turn raw data into reliable, analysis-ready datasets and clear business answer
 
 | Area | Tools |
 |---|---|
-| **Languages** | Python, SQL (SQLite and MySQL dialects), R, DAX, VBA |
+| **Languages** | Python, SQL (SQLite and MySQL dialects), R, DAX |
 | **Data analysis** | pandas, NumPy, tidyverse (dplyr, ggplot2, lubridate, janitor), statistical summaries, feature engineering |
 | **Machine learning** | scikit-learn (pipelines, `GridSearchCV`, logistic regression, decision trees, random forest, SVM, K-fold CV), PCA |
 | **Visualization & BI** | Power BI (DAX, Power Query), Excel dashboards (PivotTables, slicers), Matplotlib, Seaborn, Plotly, ggplot2 |
 | **Data engineering** | Star-schema modeling, Python + SQL ETL, staging and idempotent reloads, data-quality and referential-integrity checks, `PRIMARY/FOREIGN KEY` and `CHECK` constraints, indexes, views, web scraping and API ingestion (`requests`, BeautifulSoup, `yfinance`) |
-| **Databases** | SQLite, MySQL; joins (including self-join), subqueries, window functions (`RANK() OVER`), `CASE`, aggregation, views, DDL/DML |
+| **Databases** | SQLite, MySQL; joins (including self-join), subqueries, CTEs, window functions (`RANK()`, `SUM() OVER`), `CASE`, aggregation, views, DDL/DML |
 | **Workflow** | Jupyter / Colab, Git, GitHub |
 
 ---
@@ -67,7 +67,7 @@ I turn raw data into reliable, analysis-ready datasets and clear business answer
 
 *   [**HR Database Schema**](SQL/HR_Database_Script.sql): Five related tables with primary/foreign keys, `UNIQUE` and `CHECK` constraints, four indexes, and two analytical views (`view_employee_details`, `view_department_salary_summary`).
 *   [**US Obesity by State**](SQL/Obesitysql.sql): Aggregates, `RANK() OVER`, top/bottom-N, median via subquery, `CASE` bucketing and `GROUP BY` on the bucket.
-*   [**WHO COVID-19 Vaccination Data**](SQL/covid-19%20vaccine.sql): Country and region rollups with `SUM`/`AVG`/`COUNT(DISTINCT)`, NULL handling and top-N rankings.
+*   [**WHO COVID-19 Vaccination Data**](SQL/covid-19%20vaccine.sql): Country and region rollups, NULL handling, top-N rankings, plus CTEs, `RANK()` / `SUM() OVER (PARTITION BY ...)` window functions and a reporting view.
 *   [**Pet Store Table Lifecycle**](SQL/PatSale.sql): `CREATE`, `INSERT`, `ALTER` (add/drop/rename column), `UPDATE ... JOIN`, `TRUNCATE`, `DROP`.
 
 ### 📂 [R](R%20code/Readme.md)

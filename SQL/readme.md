@@ -68,6 +68,10 @@ mysql -u <user> -p <database> < HR_Database_Script.sql
 - Finding countries with zero boosters (`WHERE ... = 0`)
 - Aliasing with quoted and bracketed identifiers for readable output columns
 - Recency checks using `ORDER BY DATE_UPDATED DESC`
+- **CTEs and window functions:** top 3 countries per WHO region with `RANK() OVER (PARTITION BY WHO_REGION ...)`; each country's share of its region via `SUM() OVER (PARTITION BY ...)`; countries above their own region's average rate using two chained CTEs and a join
+- **A reporting view:** `vw_region_vaccination_summary` (one row per region) for reuse in BI tools
+
+The table has one row per country (no daily history), so the script does not compute rolling totals over time.
 
 ---
 
@@ -83,6 +87,6 @@ Walks through the full lifecycle of two related tables (`PETSALE`, `PET`).
 
 ## SQL Skills Index
 
-`SELECT / WHERE / ORDER BY / LIMIT` · `GROUP BY` · aggregates · `JOIN` (inner, left, self) · subqueries · window functions (`RANK() OVER`) · `CASE` · `CAST` · views · constraints (`PK`, `FK`, `UNIQUE`, `CHECK`) · indexes · DDL / DML · MySQL and SQLite dialects
+`SELECT / WHERE / ORDER BY / LIMIT` · `GROUP BY` · aggregates · `JOIN` (inner, left, self) · subqueries · CTEs (`WITH`, chained) · window functions (`RANK()`, `SUM() OVER (PARTITION BY ...)`) · `CASE` · `CAST` · views · constraints (`PK`, `FK`, `UNIQUE`, `CHECK`) · indexes · DDL / DML · MySQL and SQLite dialects
 
 A larger SQL-based pipeline (staging table, star schema, data-quality queries and analytic views) lives in [`../Customer_Shopping_Trends_.ipynb`](../Customer_Shopping_Trends_.ipynb).
