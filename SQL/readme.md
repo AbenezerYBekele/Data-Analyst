@@ -66,7 +66,7 @@ mysql -u <user> -p <database> < HR_Database_Script.sql
 - Regional rollups with `GROUP BY WHO_REGION`: `SUM`, `AVG`, `COUNT(DISTINCT COUNTRY)`
 - **NULL handling** (`IS NOT NULL`) before ranking so missing values do not distort results
 - Finding countries with zero boosters (`WHERE ... = 0`)
-- Aliasing with quoted and bracketed identifiers for readable output columns
+- Readable output columns with quoted (standard SQL) identifiers
 - Recency checks using `ORDER BY DATE_UPDATED DESC`
 - **CTEs and window functions:** top 3 countries per WHO region with `RANK() OVER (PARTITION BY WHO_REGION ...)`; each country's share of its region via `SUM() OVER (PARTITION BY ...)`; countries above their own region's average rate using two chained CTEs and a join
 - **A reporting view:** `vw_region_vaccination_summary` (one row per region) for reuse in BI tools
