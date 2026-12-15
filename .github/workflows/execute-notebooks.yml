@@ -1,7 +1,7 @@
 name: Re-run notebooks (one-off)
 
 # Temporary: executes the notebooks on a GitHub runner (which can reach the course
-# data host) and commits the fresh outputs to this branch. Removed after it runs.
+# data host) and commits the fresh outputs to this branch. Removed after it runs. (run 2)
 on:
   push:
     paths: [".github/workflows/execute-notebooks.yml"]
