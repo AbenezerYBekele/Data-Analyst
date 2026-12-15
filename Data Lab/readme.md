@@ -25,7 +25,7 @@ End-to-end classification pipeline predicting survival from 891 passenger record
 - **Interpretation:** feature importances vs coefficient magnitudes; flags multicollinearity between `sex`, `who` and `adult_male` as the reason the two rankings disagree.
 - **Next steps listed:** group-median age imputation, interaction features, ROC-AUC, gradient boosting.
 
-## 2. Drug Classification with a Decision Tree
+## 2. Drug Classification with a Decision Tree *(IBM coursework)*
 
 Predicts which of 5 drugs (A, B, C, X, Y) suits a patient from age, sex, blood pressure, cholesterol and sodium-to-potassium ratio.
 
@@ -35,7 +35,7 @@ Predicts which of 5 drugs (A, B, C, X, Y) suits a patient from age, sex, blood p
 - Translates the tree into plain-language rules (for example, `Na_to_K > 14.6` leads to Drug Y).
 - **Depth experiment:** depth 3 drops accuracy to 95% but simplifies the model, illustrating the interpretability vs accuracy trade-off.
 
-## 3. Telecom Customer Churn (Logistic Regression)
+## 3. Telecom Customer Churn (Logistic Regression) *(IBM coursework)*
 
 Predicts churn for 200 customers from 7 features (tenure, age, address, income, education, employment, equipment). Churn rate: 29%.
 
@@ -54,7 +54,7 @@ Compares a class-weighted Decision Tree and a class-balanced linear SVM on a dat
 
 > **Data note:** the Kaggle `creditcard.csv` file (284,807 rows) is not stored in this repo. When it is missing, the notebook generates a **40,000-row synthetic dataset** with the same schema and fraud rate, and **the saved outputs come from that synthetic run** (SVM ROC-AUC 0.995 / recall 0.90; Decision Tree ROC-AUC 0.845 / recall 0.70; precision about 0.10 for both). Do not quote these as results on real card data. To reproduce on the real data, download the file from Kaggle (*mlg-ulb/creditcardfraud*), place it next to the notebook and re-run.
 
-## 5. Principal Component Analysis
+## 5. Principal Component Analysis *(IBM coursework)*
 
 Builds intuition for PCA and applies it to real data.
 
