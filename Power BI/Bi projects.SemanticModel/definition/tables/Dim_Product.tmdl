@@ -1,0 +1,83 @@
+table Dim_Product
+	lineageTag: a97242c9-659e-426e-aab9-a6ad3d11cc6f
+
+	column Product_Family
+		dataType: string
+		lineageTag: 4f07f31d-1490-4704-9787-5bb2345763c9
+		summarizeBy: none
+		sourceColumn: Product_Family
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_Family_Id
+		dataType: int64
+		formatString: 0
+		lineageTag: 75fc73b4-c042-4adc-bc6d-a19bd18b9110
+		summarizeBy: none
+		sourceColumn: Product_Family_Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_Group
+		dataType: string
+		lineageTag: 8acf256f-39f9-4318-a8b5-8962b08e1def
+		summarizeBy: none
+		sourceColumn: Product_Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_Group_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 7962ad85-959b-4a7b-9d60-e41e6269a6e3
+		summarizeBy: none
+		sourceColumn: Product_Group_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_Name
+		dataType: string
+		lineageTag: 3ed21d8c-342f-46c4-b56e-e7acd1a84566
+		summarizeBy: none
+		sourceColumn: Product_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_Name_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 17221791-1d24-4429-a17f-08ed93fb4f48
+		summarizeBy: none
+		sourceColumn: Product_Name_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_Size
+		dataType: string
+		lineageTag: 30c36d0d-6508-49ab-9fcb-128df2b089c8
+		summarizeBy: none
+		sourceColumn: Product_Size
+
+		annotation SummarizationSetBy = Automatic
+
+	column Produt_Type
+		dataType: string
+		lineageTag: 893d21ba-576f-41a6-a821-9b8c1f939281
+		summarizeBy: none
+		sourceColumn: Produt_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Product = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("Plant_Hierarchy.csv"),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Product_Family", type text}, {"Product_Family_Id", Int64.Type}, {"Product_Group", type text}, {"Product_Group_id", Int64.Type}, {"Product_Name", type text}, {"Product_Name_id", Int64.Type}, {"Product_Size", type text}, {"Produt_Type", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

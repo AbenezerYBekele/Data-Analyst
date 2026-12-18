@@ -1,0 +1,21 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DataFolder", "LoadCsv", "Dim_Accounts", "Fact_Sales", "Dim_Product", "slc_Values"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+ref table Dim_Accounts
+ref table Fact_Sales
+ref table DateTableTemplate_aac57068-14f9-492e-a688-293945811560
+ref table Dim_Product
+ref table Dim_Date
+ref table LocalDateTable_a3079c71-3a4d-490f-b683-339a77608d61
+ref table slc_Values
+ref table _Measures
+

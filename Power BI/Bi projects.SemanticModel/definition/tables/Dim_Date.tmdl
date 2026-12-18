@@ -1,0 +1,38 @@
+table Dim_Date
+	lineageTag: d4c8198c-9518-42b0-bb8e-37ac4b71da7b
+
+	column Date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 705f9992-43e1-406a-a09a-2838fa15d9a2
+		summarizeBy: none
+		isNameInferred
+		isDataTypeInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: add012bf-f5c7-46b4-9764-8df5b280ac18
+			defaultHierarchy: LocalDateTable_a3079c71-3a4d-490f-b683-339a77608d61.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Inpast =
+			VAR lastsalesdate = MAX(Fact_Sales[Date_Time])
+			VAR lastsalesdatePY = EDATE(lastsalesdate,-12)
+			RETURN
+			Dim_Date[Date]<= lastsalesdatePY
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: adcb50f0-f383-448e-9320-82ce1fe35343
+		summarizeBy: none
+		isDataTypeInferred
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Date = calculated
+		mode: import
+		source = CALENDAR(DATE(2022,01,01),DATE(2024,12,31))
+
+	annotation PBI_Id = e7fd9a0c8679434581596c3a6849700d
+

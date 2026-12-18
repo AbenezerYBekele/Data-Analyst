@@ -1,0 +1,84 @@
+table Fact_Sales
+	lineageTag: 581b286e-c561-4ff6-9d62-6f261114c6c1
+
+	column Product_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c305201-7cb6-4aed-83dd-62a381595935
+		summarizeBy: none
+		sourceColumn: Product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sales_USD
+		dataType: double
+		lineageTag: a59016c5-48a0-45a9-8b2a-c98d73368d9f
+		summarizeBy: sum
+		sourceColumn: Sales_USD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column quantity
+		dataType: double
+		lineageTag: 88aae14a-6dad-4b80-a8e1-f492db4d9e3a
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Price_USD
+		dataType: double
+		lineageTag: c64d25c6-2c6d-48c0-adb1-0f8ef08d92db
+		summarizeBy: sum
+		sourceColumn: Price_USD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column COGS_USD
+		dataType: double
+		lineageTag: b6d62da5-545f-4ea1-8e6d-fb0ba7db81e4
+		summarizeBy: sum
+		sourceColumn: COGS_USD
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Date_Time
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: dee0a126-cee8-447a-8689-7a4ab80d32cb
+		summarizeBy: none
+		sourceColumn: Date_Time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Account_id
+		dataType: string
+		lineageTag: 7d489729-76b0-43b6-acb1-537e565e506b
+		summarizeBy: none
+		sourceColumn: Account_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Sales = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("Plant_FACT.csv"),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Product_id", Int64.Type}, {"Sales_USD", type number}, {"quantity", type number}, {"Price_USD", type number}, {"COGS_USD", type number}, {"Date_Time", type date}, {"Account_id", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

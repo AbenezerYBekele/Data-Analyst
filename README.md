@@ -92,7 +92,7 @@ I turn raw data into reliable, analysis-ready datasets and clear business answer
 ```
 Data-Analyst/
 ├── Customer_Shopping_Trends_.ipynb   # ETL pipeline: raw data -> SQLite star schema
-├── Power BI/                         # .pbix dashboard + write-up
+├── Power BI/                         # Power BI project (.pbip), CSV data + write-up
 ├── SQL/                              # HR schema, obesity, COVID vaccination, pet store scripts
 │   └── HR/                           # MySQL dump of the sample HR dataset
 ├── excel/                            # three Excel workbooks + write-up

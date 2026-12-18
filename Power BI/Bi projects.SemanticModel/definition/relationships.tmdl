@@ -1,0 +1,17 @@
+relationship AutoDetected_2c795e13-6599-42b3-837f-ca6156604fe3
+	fromColumn: Fact_Sales.Product_id
+	toColumn: Dim_Product.Product_Name_id
+
+relationship add012bf-f5c7-46b4-9764-8df5b280ac18
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dim_Date.Date
+	toColumn: LocalDateTable_a3079c71-3a4d-490f-b683-339a77608d61.Date
+
+relationship 359ff284-5472-d373-273a-0238e925dc9b
+	fromColumn: Fact_Sales.Date_Time
+	toColumn: Dim_Date.Date
+
+relationship 5e7261b6-0649-551a-04a2-d8edb1f272d4
+	fromColumn: Fact_Sales.Account_id
+	toColumn: Dim_Accounts.Account_id
+

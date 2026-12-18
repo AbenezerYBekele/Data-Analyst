@@ -1,0 +1,105 @@
+table Dim_Accounts
+	lineageTag: 54ee0cc3-f430-4461-87f6-35a056a8a547
+
+	column country_code
+		dataType: string
+		lineageTag: d825da4c-2689-408a-884f-abfd1d8021c1
+		summarizeBy: none
+		sourceColumn: country_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Account
+		dataType: string
+		lineageTag: 92756c08-bab3-4233-8c4f-7e71ec0a9bdb
+		summarizeBy: none
+		sourceColumn: Account
+
+		annotation SummarizationSetBy = Automatic
+
+	column Master_id
+		dataType: int64
+		formatString: 0
+		lineageTag: e1069f8c-576a-418b-874a-f48c24c9dcdb
+		summarizeBy: sum
+		sourceColumn: Master_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Account_id
+		dataType: string
+		lineageTag: 48e7fa90-7057-4451-bfa8-58c74c8cad63
+		summarizeBy: none
+		sourceColumn: Account_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column latitude
+		dataType: double
+		lineageTag: 55f6e357-964f-43aa-bbc8-13d252a598a9
+		summarizeBy: sum
+		sourceColumn: latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column longitude
+		dataType: double
+		lineageTag: 52232c88-9e64-4cb8-9a3e-cf892e05073b
+		summarizeBy: sum
+		sourceColumn: longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column country
+		dataType: string
+		lineageTag: c3865b75-1d0f-495f-a83b-310cb07b60c2
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Postal_code
+		dataType: string
+		lineageTag: 91e7ccf0-7d23-4679-a6b6-f68995b5ff4c
+		summarizeBy: none
+		sourceColumn: Postal_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column street_name
+		dataType: string
+		lineageTag: 3ff7d4c1-a08a-49ca-9938-590e8046b518
+		summarizeBy: none
+		sourceColumn: street_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Street_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a0aad8f-7e92-452e-9ad9-3b3df23becf3
+		summarizeBy: sum
+		sourceColumn: Street_number
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Accounts = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("Accounts.csv"),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"country_code", type text}, {"Account", type text}, {"Master_id", Int64.Type}, {"Account_id", type text}, {"latitude2", type number}, {"longitude", type number}, {"country2", type text}, {"Postal_code", type text}, {"street_name", type text}, {"Street_number", Int64.Type}}, "en-US"),
+				    #"Removed Blank Account_id" = Table.SelectRows(#"Changed Type", each [Account_id] <> null and Text.Trim([Account_id]) <> ""),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Blank Account_id", {"Account_id"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Duplicates",{{"latitude2", "latitude"}, {"country2", "country"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

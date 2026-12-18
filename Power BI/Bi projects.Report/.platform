@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Bi projects"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "83897567-44a2-54d3-8eb5-6d5e655d81d3"
+  }
+}

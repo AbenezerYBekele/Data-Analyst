@@ -16,8 +16,8 @@ An interactive Power BI dashboard that analyzes Plant Co.'s Sales, Gross Profit,
 |---|---|
 | **Objective** | Give management a single view of YTD vs. PYTD performance and show where growth or decline originates |
 | **Period** | January 2022 to April 2024 |
-| **Data volume** | 2,440 transactions, 948 accounts (plus 1 record with a missing `Account_id`) across 50 countries, 1,000 products |
-| **Source** | Excel workbook (`Accounts`, `Plant_FACT`, `Plant_Hierarchy` sheets); not included in the repo |
+| **Data volume** | 2,440 transactions, 948 accounts across 50 countries, 1,000 products |
+| **Source** | `Accounts`, `Plant_FACT` and `Plant_Hierarchy` tables, stored as CSV in [`data/`](data) |
 | **Deliverable** | One-page interactive report with a dynamic metric selector |
 
 ---
@@ -53,12 +53,14 @@ The 2022 and 2023 rows are full-year totals (the report's year-end YTD); 2024 is
 
 ## Data Model
 
-Star-schema design with one fact table, two dimensions, a date table, and a disconnected selector table.
+Star-schema design with one fact table, two dimensions, a date table, and a disconnected selector table. Every relationship is one-to-many with single-direction filtering.
 
 ```
-Dim_Accounts ──(Account_id)── Fact_Sales ──(Product_id)──> Dim_Product
-                                  ^
-                              Dim_Date
+Dim_Accounts <──(Account_id)── Fact_Sales ──(Product_id)──> Dim_Product
+                                   │
+                              (Date_Time)
+                                   v
+                                Dim_Date
 
 slc_Values (disconnected)  ->  drives the metric SWITCH
 _Measures                  ->  central measure table
@@ -67,7 +69,7 @@ _Measures                  ->  central measure table
 | Table | Role |
 |---|---|
 | `Fact_Sales` | Sales, quantity, price, COGS, date, account, and product keys |
-| `Dim_Accounts` | Customer, country, coordinates, address (de-duplicated on `Account_id`) |
+| `Dim_Accounts` | Customer, country, coordinates, address (blank keys removed, de-duplicated on `Account_id`) |
 | `Dim_Product` | Family, Group, Name hierarchy, size, and type |
 | `Dim_Date` | Calendar table with an `Inpast` flag for PYTD logic |
 | `slc_Values` | Helper table for the metric selector |
@@ -107,9 +109,9 @@ YTD VS PYTD = [S_YTD] - [S_PYTD]
 
 ## Data Preparation (Power Query)
 
-- Imported three Excel sheets and promoted headers.
-- Enforced data types for dates, numeric fields, and IDs.
-- Prepared `Dim_Accounts` keyed on `Account_id` (one source record has a blank `Account_id`; see Roadmap).
+- Loaded the three source tables through one reusable `LoadCsv` function driven by a `DataFolder` parameter (a web URL or a local folder), so the report refreshes on any machine.
+- Enforced data types for dates, numeric fields, and IDs, using a fixed `en-US` culture so refresh works with any regional settings.
+- Removed the one source record with a blank `Account_id`, then de-duplicated `Dim_Accounts` on `Account_id` so it is a clean one-side key.
 - Standardized column names (for example, `latitude2` to `latitude`).
 - Built the `slc_Values` helper table for the metric selector.
 
@@ -145,9 +147,20 @@ YTD VS PYTD = [S_YTD] - [S_PYTD]
    ```bash
    git clone https://github.com/AbenezerYBekele/Data-Analyst.git
    ```
-2. Open [`Power BI/Bi projects.pbix`](Bi%20projects.pbix) in Power BI Desktop (Windows).
-3. The source workbook (`Plant_DTS.xls`, with `Accounts`, `Plant_FACT` and `Plant_Hierarchy` sheets) is **not stored in this repo**. If data does not load, go to **Home > Transform data > Data source settings > Change Source**, point to your local copy and click **Refresh**.
-4. Use the year and metric slicers, then drill into the waterfall and treemap.
+2. Open [`Power BI/Bi projects.pbip`](Bi%20projects.pbip) in Power BI Desktop (Windows), then click **Refresh**.
+   - By default the data loads from the CSV files in [`data/`](data) on GitHub, so no setup is needed.
+   - To work offline, go to **Home > Transform data > Edit parameters** and set `DataFolder` to your local `Power BI\data` folder (for example `C:\Data-Analyst\Power BI\data`).
+3. Use the year and metric slicers, then drill into the waterfall and treemap.
+
+### Project files
+
+| Path | What it is |
+|---|---|
+| `Bi projects.pbip` | Power BI Project: open this. The model and report are stored as text, so changes show up in Git diffs |
+| `Bi projects.SemanticModel/` | Data model in TMDL: tables, Power Query, relationships, and DAX measures |
+| `Bi projects.Report/` | Report layout and theme |
+| `data/` | Source data as CSV (`Accounts`, `Plant_FACT`, `Plant_Hierarchy`) |
+| `Bi projects.pbix` | Original single-file version, kept for reference. It still points to a local Excel path and has the old many-to-many account relationship, so use the `.pbip` instead |
 
 ---
 
@@ -157,7 +170,6 @@ YTD VS PYTD = [S_YTD] - [S_PYTD]
 - Add a map visual using account coordinates
 - Add forecasting for profit and quantity
 - Publish to Power BI Service with scheduled refresh
-- Fix the blank `Account_id` record in `Dim_Accounts`, then convert the `Dim_Accounts` to `Fact_Sales` relationship (currently many-to-many, both directions) to one-to-many, single direction
 
 ---
 

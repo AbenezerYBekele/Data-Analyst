@@ -1,0 +1,21 @@
+expression DataFolder = "https://raw.githubusercontent.com/AbenezerYBekele/Data-Analyst/main/Power%20BI/data/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: e6c4a43b-658a-519a-932c-969e5ac01fec
+
+	annotation PBI_ResultType = Text
+
+expression LoadCsv =
+		(fileName as text) as table =>
+		let
+		    // DataFolder is a web folder (default: this repo on GitHub) or a local folder path
+		    IsWeb = Text.StartsWith(DataFolder, "http"),
+		    Raw = if IsWeb
+		        then Web.Contents(DataFolder, [RelativePath = fileName])
+		        else File.Contents(DataFolder & (if Text.EndsWith(DataFolder, "\") then "" else "\") & fileName),
+		    Csv = Csv.Document(Raw, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    Promoted = Table.PromoteHeaders(Csv, [PromoteAllScalars = true])
+		in
+		    Promoted
+	lineageTag: 3d1bfd56-81d4-5b1e-9cae-fa4eb1d15ff3
+
+	annotation PBI_ResultType = Function
+

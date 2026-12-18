@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Bi projects"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a22653b5-eb2d-5602-9e71-271db52edab9"
+  }
+}

@@ -1,0 +1,147 @@
+table _Measures
+	lineageTag: 5d4f4588-cc37-45e6-8316-fa860597981a
+
+	measure 'Gross Profit' = [Sales]-[COGs]
+		displayFolder: Base Measures
+		lineageTag: cf702024-e2b9-475c-ab86-b8721e760fa6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure PYTD_GrossProfit =
+			CALCULATE(
+			    [Gross Profit],
+			    SAMEPERIODLASTYEAR(Dim_Date[Date]),
+			    Dim_Date[Inpast] = TRUE
+			)
+		displayFolder: PYTD
+		lineageTag: 8225df4a-961a-4345-bc4d-2e0ac398a1e7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure PYTD_Quantity =
+			CALCULATE(
+			    [Quantity],
+			    SAMEPERIODLASTYEAR(Dim_Date[Date]),
+			    Dim_Date[Inpast] = TRUE
+			)
+		formatString: 0
+		displayFolder: PYTD
+		lineageTag: a773f169-75c2-4332-baeb-df8377676506
+
+	measure Quantity = SUM(Fact_Sales[quantity])
+		displayFolder: Base Measures
+		lineageTag: e29b3382-d306-4f73-bb4c-a02e9102abf5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure S_PYTD =
+			VAR selected_value = SELECTEDVALUE(Slc_Values[Values])
+			VAR result = SWITCH(selected_value,
+			    "Sales", [PYTD_Sales],
+			    "Quantity", [PYTD_Quantity],
+			    "Gross Profit", [PYTD_GrossProfit],
+			    BLANK()
+			)
+			RETURN
+			result
+		displayFolder: SWITCH
+		lineageTag: ff99e50a-1d79-4a85-b097-6dd8b323a25c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Sales = SUM(Fact_Sales[Sales_USD])
+		displayFolder: Base Measures
+		lineageTag: 2aebc3dc-8193-4f2a-a01f-a22116ea5019
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YTD VS PYTD' = [S_YTD]-[S_PYTD]
+		formatString: 0.0
+		displayFolder: SWITCH
+		lineageTag: 2a899d52-8191-4797-b2c2-f5d2ac00acf4
+
+	measure YTD_GrossProfit = TOTALYTD([Gross Profit],Fact_Sales[Date_Time])
+		displayFolder: YTD
+		lineageTag: 41d735ee-4dc0-4401-a94b-e5fbc879da65
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure YTD_Quantity = TOTALYTD([Quantity],Fact_Sales[Date_Time])
+		displayFolder: YTD
+		lineageTag: 0b0a36bd-890e-4d01-83f1-5202ff1da69d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure YTD_Sales = TOTALYTD([Sales],Fact_Sales[Date_Time])
+		displayFolder: YTD
+		lineageTag: c4df3b4c-af65-4ab1-a65e-16c0fcc0e82b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure S_YTD =
+			VAR selected_value = SELECTEDVALUE(Slc_Values[Values])
+			VAR result = SWITCH(selected_value,
+			    "Sales", [YTD_Sales],
+			    "Quantity", [YTD_Quantity],
+			    "Gross Profit", [YTD_GrossProfit],
+			    BLANK()
+			)
+			RETURN
+			result
+		displayFolder: SWITCH
+		lineageTag: 33d99a47-1a58-44c1-8fff-e807527c69c1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure PYTD_Sales =
+			CALCULATE(
+			    [Sales],
+			    SAMEPERIODLASTYEAR(Dim_Date[Date]),
+			    Dim_Date[Inpast] = TRUE
+			)
+		displayFolder: PYTD
+		lineageTag: 1c355ab0-867c-47d7-8ba2-53921682ff4d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '_Column Chart title' = SELECTEDVALUE(Slc_Values[Values]) & " YTD & PYTD | Month"
+		lineageTag: 746ca4f9-5145-44f5-b0c3-a0b168a814ec
+
+	measure '_Report title' = "Plant Co. " & SELECTEDVALUE(Slc_Values[Values]) & " Performance " & SELECTEDVALUE(Dim_Date[Date].[Year])
+		lineageTag: 7b4b3fb0-c466-4bc2-a3a2-af7024a9e823
+
+	measure '_Scatter title' = "Account Profitability Segmentation | GP% and " & SELECTEDVALUE(Slc_Values[Values])
+		lineageTag: a65a2c64-a2ba-46b6-b1b7-f732c14217de
+
+	measure '_Waterfall title' = SELECTEDVALUE(Slc_Values[Values]) & " YTD vs PYTD | Month - Country - Product"
+		lineageTag: 4281faa2-e55b-4ca6-84ad-81f28c0bfbe2
+
+	measure COGs = SUM(Fact_Sales[COGS_USD])
+		isHidden
+		displayFolder: Base Measures
+		lineageTag: a49c896a-ed67-45bb-9ca3-fe4ed24ce5f1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure GP% = DIVIDE([Gross Profit], [Sales])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 0be4e241-2ebe-4bdb-929f-c67a38b200e3
+
+	column Column
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1f480ef9-0f5d-403b-833f-a48dc5fef23d
+		summarizeBy: sum
+		isNameInferred
+		isDataTypeInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 45f55bba6c014502ad484575395ca03b
+
