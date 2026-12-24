@@ -5,7 +5,7 @@ I turn raw data into reliable, analysis-ready datasets and clear business answer
 - **Analytics:** cleaning, exploratory analysis, KPI dashboards, statistical modeling, storytelling.
 - **Data engineering:** dimensional modeling, ETL/ELT pipelines, data-quality checks, schema design with constraints, indexes and views.
 
-> Projects marked *IBM coursework* started as guided labs in the IBM certificates listed below; the rest are independent projects.
+> Resume-ready bullets for every project are in [`RESUME_BULLETS.md`](RESUME_BULLETS.md).
 
 ---
 
@@ -50,18 +50,18 @@ I turn raw data into reliable, analysis-ready datasets and clear business answer
 ### 📂 [Python / Jupyter](jupyter/readme.md)
 
 *   [**Customer Shopping Trends: ETL to Star Schema**](Customer_Shopping_Trends_.ipynb): Cleaned 3,900 purchase records, loaded a SQLite star schema (1 fact + 4 dimensions), ran automated data-quality checks (0 invalid amounts, 0 invalid ratings, 0 orphan keys) and built four analytic views.
-*   [**Chicago Socioeconomic & Crime Analysis (SQL in Python)**](jupyter/Chicago%20Urban%20Analysis.ipynb) *(IBM coursework)*: Loaded three public datasets (census, schools, crime) into SQLite with pandas and explored them with SQL (filtering, aggregation, ranking) and Seaborn charts.
-*   [**Stock Market EDA: Tesla vs. GameStop**](jupyter/Exploratory-Data-Analysis-of-Stock-Market%20Trends.ipynb) *(IBM coursework)*: Combined `yfinance` price history with revenue scraped from the web (BeautifulSoup) and compared fundamentals against sentiment-driven price moves.
-*   [**Used Cars Data Wrangling**](jupyter/Data%20Wrangling%20Used%20Cars%20Pricing.ipynb) *(IBM coursework)*: Full cleaning and feature-engineering pipeline in pandas: placeholder handling, mean/mode imputation, unit conversion, normalization, binning, one-hot encoding, export of a clean CSV.
+*   [**Chicago Socioeconomic & Crime Analysis (SQL in Python)**](jupyter/Chicago%20Urban%20Analysis.ipynb): Loaded three public datasets (census, schools, crime) into SQLite with pandas and explored them with SQL (filtering, aggregation, ranking) and Seaborn charts.
+*   [**Stock Market EDA: Tesla vs. GameStop**](jupyter/Exploratory-Data-Analysis-of-Stock-Market%20Trends.ipynb): Combined `yfinance` price history with revenue scraped from the web (BeautifulSoup) and compared fundamentals against sentiment-driven price moves.
+*   [**Used Cars Data Wrangling**](jupyter/Data%20Wrangling%20Used%20Cars%20Pricing.ipynb): Full cleaning and feature-engineering pipeline in pandas: placeholder handling, mean/mode imputation, unit conversion, normalization, binning, one-hot encoding, export of a clean CSV.
 *   [**Medicaid Coverage Analysis**](jupyter/Medicaid_Coverage_Analysis_(Python).ipynb): Explored 1,944 survey estimates (1984-2019) with pivot tables, heatmaps and grouped summaries.
 
 ### 📂 [Data Lab (Machine Learning)](Data%20Lab/readme.md)
 
 *   [**Titanic Survival Prediction**](Data%20Lab/Titanic_Survival_Prediction.ipynb): `ColumnTransformer` + `Pipeline`, stratified `GridSearchCV`; Random Forest vs Logistic Regression (82% test accuracy on 179 held-out passengers).
-*   [**Drug Classification, Decision Tree**](Data%20Lab/drug_decision_tree.ipynb) *(IBM coursework)*: 98.3% test accuracy; depth trade-off experiment and extracted decision rules.
-*   [**Customer Churn, Logistic Regression**](Data%20Lab/Customer_Churn_Logistic_Regression.ipynb) *(IBM coursework)*: Log loss 0.548 with coefficient-based interpretation; honest evaluation of low churn recall.
+*   [**Drug Classification, Decision Tree**](Data%20Lab/drug_decision_tree.ipynb): 98.3% test accuracy; depth trade-off experiment and extracted decision rules.
+*   [**Customer Churn, Logistic Regression**](Data%20Lab/Customer_Churn_Logistic_Regression.ipynb): Log loss 0.548 with coefficient-based interpretation; honest evaluation of low churn recall.
 *   [**Credit Card Fraud Detection**](Data%20Lab/credit_card_fraud_detection.ipynb): Class-imbalance handling for Decision Tree vs SVM (saved run uses a synthetic stand-in dataset; see note in the folder README).
-*   [**PCA Analysis**](Data%20Lab/PCA_Analysis_Abenezer_Y_Bekele.ipynb) *(IBM coursework)*: Variance structure, scree/cumulative variance, 2-D projection (95.8% of Iris variance in 2 components).
+*   [**PCA Analysis**](Data%20Lab/PCA_Analysis_Abenezer_Y_Bekele.ipynb): Variance structure, scree/cumulative variance, 2-D projection (95.8% of Iris variance in 2 components).
 
 ### 📂 [SQL](SQL/readme.md)
 
@@ -92,7 +92,7 @@ I turn raw data into reliable, analysis-ready datasets and clear business answer
 ```
 Data-Analyst/
 ├── Customer_Shopping_Trends_.ipynb   # ETL pipeline: raw data -> SQLite star schema
-├── Power BI/                         # .pbix dashboard + write-up
+├── Power BI/                         # Power BI project (.pbip), CSV data + write-up
 ├── SQL/                              # HR schema, obesity, COVID vaccination, pet store scripts
 │   └── HR/                           # MySQL dump of the sample HR dataset
 ├── excel/                            # three Excel workbooks + write-up
