@@ -32,7 +32,7 @@ A repeatable pipeline that takes a raw CSV export to a queryable warehouse and a
 
 ---
 
-## Chicago Socioeconomic & Crime Analysis
+## Chicago Socioeconomic & Crime Analysis *(IBM coursework)*
 
 - Loaded three public datasets (Census, Public Schools, Crime) from URLs into pandas, then wrote them to a **SQLite database** (`FinalDB.db`) with `DataFrame.to_sql`.
 - Queried the database with SQL through the `%sql` magic: threshold filters, `LIKE` pattern searches, `GROUP BY` averages and ordered top-N lists.
@@ -40,14 +40,14 @@ A repeatable pipeline that takes a raw CSV export to a queryable warehouse and a
 - Charts of the top crime types and the 10 highest-poverty communities (Seaborn).
 - Scope note: the crime table holds 533 records, so this is descriptive exploration, not a statistical test of hardship vs crime.
 
-## Exploratory Data Analysis of Stock Market Trends
+## Exploratory Data Analysis of Stock Market Trends *(IBM coursework)*
 
 - Combined two acquisition methods: **API** (`yfinance` daily prices for TSLA and GME) and **web scraping** (`requests` + BeautifulSoup for quarterly revenue tables).
 - Cleaned scraped financials (removed currency symbols and commas, dropped empty rows, parsed dates).
 - Built a reusable `make_graph()` helper with Plotly/Matplotlib to plot price against revenue for each company.
 - Conclusion: Tesla's price tracks revenue growth (fundamentals), while GameStop's spike is better explained by market sentiment and events.
 
-## Data Wrangling: Used Cars Pricing
+## Data Wrangling: Used Cars Pricing *(IBM coursework)*
 
 - Replaced `?` placeholders with `NaN`; dropped rows missing the target (`price`).
 - **Imputation:** mean for numeric columns (`bore`, `stroke`, `horsepower`, `peak-rpm`, `normalized-losses`) and most-frequent value for the categorical `num-of-doors`.

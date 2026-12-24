@@ -1,98 +1,96 @@
+-- WHO COVID-19 vaccination data (SQLite)
+-- Table "vaccination-data": one row per country.
 
-SELECT 
-    COUNTRY,
-    [TOTAL VACCINATIONS] 
-FROM [vaccination-data]
-ORDER BY [TOTAL VACCINATIONS] DESC
-LIMIT 1;
+-- ---------------------------------------------------------------------------
+-- Top-N and filters
+-- ---------------------------------------------------------------------------
 
-SELECT 
+-- Top 5 countries by total vaccinations
+SELECT
     COUNTRY,
-    [TOTAL VACCINATIONS] 
-FROM "vaccination-data" 
-ORDER BY [TOTAL VACCINATIONS]  DESC
+    "TOTAL VACCINATIONS"
+FROM "vaccination-data"
+ORDER BY "TOTAL VACCINATIONS" DESC
 LIMIT 5;
 
-SELECT 
+-- Top 5 by share of people with at least one dose (NULLs excluded before ranking)
+SELECT
     COUNTRY,
-    PERSONS_VACCINATED_1PLUS_DOSE_PER100 AS "Vaccinated 1+ Dose per 100"
+    PERSONS_VACCINATED_1PLUS_DOSE_PER100 AS "Vaccinated 1+ dose per 100"
 FROM "vaccination-data"
 WHERE PERSONS_VACCINATED_1PLUS_DOSE_PER100 IS NOT NULL
 ORDER BY PERSONS_VACCINATED_1PLUS_DOSE_PER100 DESC
 LIMIT 5;
 
-SELECT 
+-- Top 5 by fully vaccinated people per 100
+SELECT
+    COUNTRY,
+    PERSONS_LAST_DOSE_PER100 AS "Persons last dose per 100"
+FROM "vaccination-data"
+WHERE PERSONS_LAST_DOSE_PER100 IS NOT NULL
+ORDER BY PERSONS_LAST_DOSE_PER100 DESC
+LIMIT 5;
+
+-- Top 5 by booster doses
+SELECT
     COUNTRY,
     PERSONS_BOOSTER_ADD_DOSE
 FROM "vaccination-data"
+WHERE PERSONS_BOOSTER_ADD_DOSE IS NOT NULL
 ORDER BY PERSONS_BOOSTER_ADD_DOSE DESC
 LIMIT 5;
 
-SELECT 
-    WHO_REGION,
-    SUM("TOTAL VACCINATIONS") AS total_vaccinations,
-    AVG(TOTAL_VACCINATIONS_PER100) AS avg_vaccination_rate_per100
+-- Countries reporting no booster doses
+SELECT COUNTRY
 FROM "vaccination-data"
-GROUP BY WHO_REGION
-ORDER BY total_vaccinations DESC;
+WHERE PERSONS_BOOSTER_ADD_DOSE = 0
+ORDER BY COUNTRY;
 
+-- ---------------------------------------------------------------------------
+-- Rollups
+-- ---------------------------------------------------------------------------
+
+-- WHO region summary: countries, vaccinations, rates and boosters
 SELECT
-	COUNTRY,
-	PERSONS_BOOSTER_ADD_DOSE
-FROM "vaccination-data"
-ORDER BY PERSONS_BOOSTER_ADD_DOSE DESC
-LIMIT 5;
-
-SELECT 
-    COUNTRY
-FROM "vaccination-data"
-WHERE PERSONS_BOOSTER_ADD_DOSE = 0;
-
-SELECT 
     WHO_REGION,
-    SUM("TOTAL VACCINATIONS") AS [Total vaccinations],
-    AVG(TOTAL_VACCINATIONS_PER100) AS [Avg vaccination rate per 100 people]
+    COUNT(DISTINCT COUNTRY)               AS "Countries",
+    SUM("TOTAL VACCINATIONS")             AS "Total vaccinations",
+    ROUND(AVG(TOTAL_VACCINATIONS_PER100), 1)        AS "Avg vaccinations per 100",
+    SUM(PERSONS_BOOSTER_ADD_DOSE)         AS "Total booster doses",
+    ROUND(AVG(PERSONS_BOOSTER_ADD_DOSE_PER100), 1)  AS "Avg booster doses per 100"
 FROM "vaccination-data"
 GROUP BY WHO_REGION
-ORDER BY [Total vaccinations] DESC;
+ORDER BY "Total vaccinations" DESC;
 
-SELECT 
+-- Total vaccinations by vaccine combination reported
+SELECT
+    VACCINES_USED,
+    COUNT(*)                  AS "Countries",
+    SUM("TOTAL VACCINATIONS") AS "Total vaccinations"
+FROM "vaccination-data"
+GROUP BY VACCINES_USED
+ORDER BY "Total vaccinations" DESC;
+
+-- ---------------------------------------------------------------------------
+-- Data freshness
+-- ---------------------------------------------------------------------------
+
+-- Most recently updated countries
+SELECT
     COUNTRY,
-    DATE_UPDATED AS [Date updste]
+    DATE_UPDATED AS "Date updated"
 FROM "vaccination-data"
 ORDER BY DATE_UPDATED DESC
 LIMIT 5;
 
-SELECT 
-    SUM("TOTAL VACCINATIONS") AS [Total vaccinations]
-FROM "vaccination-data"
-GROUP BY VACCINES_USED
-ORDER BY [Total vaccinations] DESC;
-
-SELECT 
-    COUNTRY,
-    PERSONS_LAST_DOSE_PER100 AS [PERSONS LAST DOSE PER100]
-FROM "vaccination-data"
-ORDER BY PERSONS_LAST_DOSE_PER100 DESC
-LIMIT 5;
-
-SELECT 
-    DATE_UPDATED AS [Date update],
-    SUM("TOTAL VACCINATIONS") AS [Total Vaccinations]
+-- Vaccinations reported per update date
+SELECT
+    DATE_UPDATED              AS "Date updated",
+    COUNT(*)                  AS "Countries",
+    SUM("TOTAL VACCINATIONS") AS "Total vaccinations"
 FROM "vaccination-data"
 GROUP BY DATE_UPDATED
 ORDER BY DATE_UPDATED DESC;
-
-SELECT 
-    WHO_REGION,
-    COUNT(DISTINCT COUNTRY) AS [Number of countries],
-    SUM("TOTAL VACCINATIONS") AS [Total vaccinations in region],
-    AVG("TOTAL_VACCINATIONS_PER100") AS [Avg vaccinations per 100 in region],
-    SUM(PERSONS_BOOSTER_ADD_DOSE) AS [Total booster doses in region],
-    AVG(PERSONS_BOOSTER_ADD_DOSE_PER100) AS [Avg booster doses per 100 in region]
-FROM "vaccination-data"
-GROUP BY WHO_REGION
-ORDER BY [Total vaccinations in region] DESC;
 
 -- ---------------------------------------------------------------------------
 -- Advanced queries: CTEs, window functions and a reporting view
