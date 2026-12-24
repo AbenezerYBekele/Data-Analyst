@@ -1,0 +1,186 @@
+table _Measures
+	lineageTag: d9a2c26b-cca9-5feb-b965-889c5326051f
+
+	measure Sales = SUM(Fact_Sales[Sales_USD])
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: Base Measures
+		lineageTag: d490ebac-cfa0-5223-b817-7e1b75bd5906
+
+	measure Quantity = SUM(Fact_Sales[quantity])
+		formatString: #,0
+		displayFolder: Base Measures
+		lineageTag: 2818f7cd-4513-5453-a33d-2edc5ec1b79e
+
+	measure COGs = SUM(Fact_Sales[COGS_USD])
+		formatString: \$#,0;-\$#,0;\$#,0
+		isHidden
+		displayFolder: Base Measures
+		lineageTag: 49b22b9f-bb41-56a4-aa6e-6e249185ba35
+
+	measure 'Gross Profit' = [Sales] - [COGs]
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: Base Measures
+		lineageTag: 7d67640b-6185-5ca0-98ca-fa1d6aabe1c3
+
+	measure 'GP%' = DIVIDE([Gross Profit], [Sales])
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Base Measures
+		lineageTag: ee7227ae-822d-522b-8f25-5edfa06d73d1
+
+	/// Sales for the selected year to date. Inside a month or quarter it returns that period only, so the bars add up to the card.
+	measure YTD_Sales =
+			VAR ReportYear = MAX(Dim_Date[Year])
+			RETURN
+			    CALCULATE(
+			        [Sales],
+			        KEEPFILTERS(Dim_Date[Year] = ReportYear)
+			    )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: YTD
+		lineageTag: 6864c36c-2ef0-5622-bfbb-01e80df0cfec
+
+	/// Sales for the same dates one year earlier, stopping at the last date that has current-year sales.
+	measure PYTD_Sales =
+			VAR ReportYear = MAX(Dim_Date[Year])
+			RETURN
+			    CALCULATE(
+			        [Sales],
+			        CALCULATETABLE(
+			            SAMEPERIODLASTYEAR(Dim_Date[Date]),
+			            KEEPFILTERS(Dim_Date[Year] = ReportYear)
+			        ),
+			        Dim_Date[Inpast] = TRUE()
+			    )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: PYTD
+		lineageTag: 7c78cca7-b08e-5eba-9e6d-78aa8df0dc63
+
+	/// Quantity for the selected year to date. Inside a month or quarter it returns that period only, so the bars add up to the card.
+	measure YTD_Quantity =
+			VAR ReportYear = MAX(Dim_Date[Year])
+			RETURN
+			    CALCULATE(
+			        [Quantity],
+			        KEEPFILTERS(Dim_Date[Year] = ReportYear)
+			    )
+		formatString: #,0
+		displayFolder: YTD
+		lineageTag: c881c4d0-137a-51be-9b5b-fa9c96d86e6b
+
+	/// Quantity for the same dates one year earlier, stopping at the last date that has current-year sales.
+	measure PYTD_Quantity =
+			VAR ReportYear = MAX(Dim_Date[Year])
+			RETURN
+			    CALCULATE(
+			        [Quantity],
+			        CALCULATETABLE(
+			            SAMEPERIODLASTYEAR(Dim_Date[Date]),
+			            KEEPFILTERS(Dim_Date[Year] = ReportYear)
+			        ),
+			        Dim_Date[Inpast] = TRUE()
+			    )
+		formatString: #,0
+		displayFolder: PYTD
+		lineageTag: d030798f-60aa-5beb-92e6-84106211a8c8
+
+	/// Gross Profit for the selected year to date. Inside a month or quarter it returns that period only, so the bars add up to the card.
+	measure YTD_GrossProfit =
+			VAR ReportYear = MAX(Dim_Date[Year])
+			RETURN
+			    CALCULATE(
+			        [Gross Profit],
+			        KEEPFILTERS(Dim_Date[Year] = ReportYear)
+			    )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: YTD
+		lineageTag: 7ffcf3d2-9ab2-54ef-8524-4628ff19344e
+
+	/// Gross Profit for the same dates one year earlier, stopping at the last date that has current-year sales.
+	measure PYTD_GrossProfit =
+			VAR ReportYear = MAX(Dim_Date[Year])
+			RETURN
+			    CALCULATE(
+			        [Gross Profit],
+			        CALCULATETABLE(
+			            SAMEPERIODLASTYEAR(Dim_Date[Date]),
+			            KEEPFILTERS(Dim_Date[Year] = ReportYear)
+			        ),
+			        Dim_Date[Inpast] = TRUE()
+			    )
+		formatString: \$#,0;-\$#,0;\$#,0
+		displayFolder: PYTD
+		lineageTag: d83d01b2-432e-5e19-b136-ff203b9c06dc
+
+	/// Metric picked in the slicer; falls back to Sales when nothing (or more than one value) is selected.
+	measure 'Selected Metric' = SELECTEDVALUE(slc_Values[Values], "Sales")
+		isHidden
+		displayFolder: SWITCH
+		lineageTag: 9cf5d0e7-f1bb-57f2-8fb6-a14cf255b586
+
+	measure S_YTD =
+			SWITCH(
+			    [Selected Metric],
+			    "Sales", [YTD_Sales],
+			    "Quantity", [YTD_Quantity],
+			    "Gross Profit", [YTD_GrossProfit]
+			)
+		displayFolder: SWITCH
+		lineageTag: 01a9324c-ed6c-589c-8c7f-f2f53b3c552c
+
+		formatStringDefinition = IF([Selected Metric] = "Quantity", "#,0", "\$#,0;-\$#,0;\$#,0")
+
+	measure S_PYTD =
+			SWITCH(
+			    [Selected Metric],
+			    "Sales", [PYTD_Sales],
+			    "Quantity", [PYTD_Quantity],
+			    "Gross Profit", [PYTD_GrossProfit]
+			)
+		displayFolder: SWITCH
+		lineageTag: 7b8bc21a-e62f-5c45-9b43-58ed7b1e6f85
+
+		formatStringDefinition = IF([Selected Metric] = "Quantity", "#,0", "\$#,0;-\$#,0;\$#,0")
+
+	/// Blank for the first year of data, which has no prior year to compare with.
+	measure 'YTD VS PYTD' =
+			VAR FirstYear = YEAR(CALCULATE(MIN(Fact_Sales[Date_Time]), REMOVEFILTERS()))
+			RETURN
+			    IF(
+			        MAX(Dim_Date[Year]) > FirstYear,
+			        [S_YTD] - [S_PYTD]
+			    )
+		displayFolder: SWITCH
+		lineageTag: 19371c3a-87d0-5295-8732-2ee5b11ae9e7
+
+		formatStringDefinition = IF([Selected Metric] = "Quantity", "#,0", "\$#,0;-\$#,0;\$#,0")
+
+	measure '_Report title' = "Plant Co. " & [Selected Metric] & " Performance " & MAX(Dim_Date[Year])
+		displayFolder: Titles
+		lineageTag: 2a2d94cc-37cc-52c1-bd03-1828a091427b
+
+	measure '_Column Chart title' = [Selected Metric] & " YTD & PYTD | Month"
+		displayFolder: Titles
+		lineageTag: 648d7b8a-3316-503e-9e9a-e467b37813c7
+
+	measure '_Waterfall title' = [Selected Metric] & " YTD vs PYTD | Month - Country - Product"
+		displayFolder: Titles
+		lineageTag: 084625d9-ace2-50e1-9a47-c1f470123a65
+
+	measure '_Scatter title' = "Account Profitability Segmentation | GP% and " & [Selected Metric]
+		displayFolder: Titles
+		lineageTag: 70741f89-66c9-5e98-bf11-12f8c793226f
+
+	column Column
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c08b7d58-7329-5efc-b11c-f615d5ed38c8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source = Row("Column", BLANK())

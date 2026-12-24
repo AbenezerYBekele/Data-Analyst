@@ -1,0 +1,84 @@
+table Dim_Product
+	lineageTag: 75feb7c7-9cf4-5592-8c8f-4d4a48ae5d14
+
+	column Product_Family
+		dataType: string
+		lineageTag: 247d1a24-01d7-5ad6-b34d-ccc5c675d54a
+		summarizeBy: none
+		sourceColumn: Product_Family
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_Family_Id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ddbdd554-0da5-510f-ba4d-dca00ecca17f
+		summarizeBy: none
+		sourceColumn: Product_Family_Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_Group
+		dataType: string
+		lineageTag: 57ba9854-702d-5add-a4ee-a7fc00ae5ccf
+		summarizeBy: none
+		sourceColumn: Product_Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_Group_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d7161a85-39c8-5f7a-95ad-f1c13aec77ad
+		summarizeBy: none
+		sourceColumn: Product_Group_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_Name
+		dataType: string
+		lineageTag: a751ac8f-55b9-53a9-843e-07f5f9948101
+		summarizeBy: none
+		sourceColumn: Product_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_Name_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fd720e02-6a43-5f6b-870e-59b460d11696
+		summarizeBy: none
+		sourceColumn: Product_Name_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_Size
+		dataType: string
+		lineageTag: 4d3ba6dd-506f-5f0d-bd9d-3a068af8ff74
+		summarizeBy: none
+		sourceColumn: Product_Size
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_Type
+		dataType: string
+		lineageTag: 94fae530-1092-57bc-938f-33075971f5b4
+		summarizeBy: none
+		sourceColumn: Product_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Product = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(DataSourceUrl, [RelativePath = "Dim_Product.csv"]), [Delimiter = ",", Columns = 8, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"Product_Family", type text}, {"Product_Family_Id", Int64.Type}, {"Product_Group", type text}, {"Product_Group_id", Int64.Type}, {"Product_Name", type text}, {"Product_Name_id", Int64.Type}, {"Product_Size", type text}, {"Product_Type", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
