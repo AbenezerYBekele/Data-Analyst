@@ -83,7 +83,7 @@ I turn raw data into reliable, analysis-ready datasets and clear business answer
 
 ### 📂 [Power BI](Power%20BI/Readme.md)
 
-*   [**Plant Co. Sales Performance Dashboard**](Power%20BI/Readme.md): Star-schema model, DAX time intelligence (`TOTALYTD`, `SAMEPERIODLASTYEAR`) and a `SWITCH`-driven metric selector over 2022-2024 data.
+*   [**Plant Co. Sales Performance Dashboard**](Power%20BI/Readme.md): Star-schema model, DAX time intelligence (`SAMEPERIODLASTYEAR` on a marked date table) and a `SWITCH`-driven metric selector over 2022-2024 data.
 
 ---
 

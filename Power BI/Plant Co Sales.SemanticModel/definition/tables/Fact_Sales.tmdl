@@ -1,0 +1,79 @@
+table Fact_Sales
+	lineageTag: 7a2b07f8-8db7-5811-8862-1b90221f6a94
+
+	column Product_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8ea97801-2985-5d4b-bb8d-5875ac65a917
+		summarizeBy: none
+		sourceColumn: Product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sales_USD
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: d5363bb1-3892-53e7-bd17-62fcd0fa05c1
+		summarizeBy: sum
+		sourceColumn: Sales_USD
+
+		annotation SummarizationSetBy = User
+
+	column quantity
+		dataType: double
+		formatString: #,0.00
+		lineageTag: dfb78c4d-59d1-5c4f-98af-9b1c9c02bb32
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = User
+
+	column Price_USD
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: 72d750dc-961f-5dc9-8de8-9587d02c7a46
+		summarizeBy: average
+		sourceColumn: Price_USD
+
+		annotation SummarizationSetBy = User
+
+	column COGS_USD
+		dataType: double
+		formatString: \$#,0.00
+		lineageTag: 12377fbb-a8c9-5c19-a1a3-6e37bf24305e
+		summarizeBy: sum
+		sourceColumn: COGS_USD
+
+		annotation SummarizationSetBy = User
+
+	column Date_Time
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: ec58a7cf-c60e-571b-a88a-40b394e2cb46
+		summarizeBy: none
+		sourceColumn: Date_Time
+
+		annotation SummarizationSetBy = Automatic
+
+	column Account_id
+		dataType: string
+		isHidden
+		lineageTag: 9e1345b0-49a0-54dc-8a5b-6c288850f1f8
+		summarizeBy: none
+		sourceColumn: Account_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Sales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(DataSourceUrl, [RelativePath = "Fact_Sales.csv"]), [Delimiter = ",", Columns = 7, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"Product_id", Int64.Type}, {"Sales_USD", type number}, {"quantity", type number}, {"Price_USD", type number}, {"COGS_USD", type number}, {"Date_Time", type date}, {"Account_id", type text}}, "en-US")
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table

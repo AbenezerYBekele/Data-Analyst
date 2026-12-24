@@ -1,0 +1,11 @@
+relationship cbecc0bf-1598-5be0-a627-1af6695ff722
+	fromColumn: Fact_Sales.Account_id
+	toColumn: Dim_Accounts.Account_id
+
+relationship 247b9449-7ab8-5d36-94f0-4b3b6df9353d
+	fromColumn: Fact_Sales.Product_id
+	toColumn: Dim_Product.Product_Name_id
+
+relationship 7f3eadb3-cce1-5cc7-b2f8-981378d2975e
+	fromColumn: Fact_Sales.Date_Time
+	toColumn: Dim_Date.Date

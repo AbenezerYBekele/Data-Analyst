@@ -1,0 +1,5 @@
+/// Folder that holds the three CSV files. Must end with "/".
+expression DataSourceUrl = "https://raw.githubusercontent.com/AbenezerYBekele/Data-Analyst/main/Power%20BI/data/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 03b7a24c-4711-5d52-967a-011b54162adb
+
+	annotation PBI_ResultType = Text

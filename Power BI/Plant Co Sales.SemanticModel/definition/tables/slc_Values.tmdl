@@ -1,0 +1,21 @@
+/// Disconnected table behind the metric selector.
+table slc_Values
+	lineageTag: d81261b4-29e0-59b6-ac2f-39a8f302de7a
+
+	column Values
+		dataType: string
+		lineageTag: 0edea516-e475-57bf-93b1-53637b7312b9
+		summarizeBy: none
+		sourceColumn: Values
+
+		annotation SummarizationSetBy = Automatic
+
+	partition slc_Values = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Values = text], {{"Sales"}, {"Gross Profit"}, {"Quantity"}})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table

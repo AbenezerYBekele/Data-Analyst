@@ -1,0 +1,67 @@
+/// Calendar covering every year that has sales. Marked as the model's date table.
+table Dim_Date
+	lineageTag: 28bc0439-45e4-56fc-a150-bcf114d2d06f
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 578d3114-690d-5a6c-b4cd-a41847cdef25
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = YEAR(Dim_Date[Date])
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b79febe-4bd6-555f-adad-617a3992a899
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter = "Qtr " & QUARTER(Dim_Date[Date])
+		dataType: string
+		lineageTag: ae3c4eb7-0ebe-57b5-83ec-bc336dd8f790
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month = FORMAT(Dim_Date[Date], "MMMM", "en-US")
+		dataType: string
+		lineageTag: 385d69ac-e460-5fc9-8586-a08cc5a781e0
+		summarizeBy: none
+		sortByColumn: Month_No
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month_No = MONTH(Dim_Date[Date])
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1e9e9ed5-4971-5155-88d6-37929a9be79e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	/// TRUE for dates whose matching day one year later already has sales data; caps PYTD at the last sale date.
+	column Inpast =
+			VAR LastSale = MAX(Fact_Sales[Date_Time])
+			RETURN
+			    Dim_Date[Date] <= EDATE(LastSale, -12)
+		dataType: boolean
+		isHidden
+		lineageTag: be9fc86f-f458-549f-8879-9366259c782c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Date = calculated
+		mode: import
+		source =
+				CALENDAR(
+				    DATE(YEAR(MIN(Fact_Sales[Date_Time])), 1, 1),
+				    DATE(YEAR(MAX(Fact_Sales[Date_Time])), 12, 31)
+				)
